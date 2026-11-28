@@ -4,7 +4,7 @@
 
 1. Open **Actions → Build Chrome Web Store ZIP → Run workflow**.
 2. Open the completed workflow run, download the **Chrome-Web-Store-ZIP** artifact, and extract it.
-3. Upload the enclosed `Streamer-Web-Tools-v1.2.1-Chrome-Web-Store.zip` to [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Do not upload the GitHub `.crx` or the source archive.
+3. Upload the enclosed `Streamer-Web-Tools-v1.4.0-Chrome-Web-Store.zip` to [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Do not upload the GitHub `.crx` or the source archive.
 4. Fill in the store listing, privacy declarations, permission justifications, and screenshots. Include a public privacy policy URL, such as `https://github.com/Niobium-EXE/Streamer-Web-Tools/blob/main/PRIVACY.md`.
 5. Submit for Google's review. Approval and timing are determined by Google.
 
@@ -19,7 +19,7 @@ Google's API can update an **existing** listing. It does not replace the dashboa
 3. On the GitHub repository, open **Settings → Secrets and variables → Actions**.
 4. Create secret `CWS_SERVICE_ACCOUNT_JSON` with the complete service-account JSON. Never commit it.
 5. Create variables `CWS_PUBLISHER_ID` and `CWS_EXTENSION_ID`, taken from your Chrome Web Store publisher and **existing Chrome Web Store item**. Do not use the unpacked/CRX extension ID unless it actually is the store ID.
-6. After your store listing has been initially published, bump the version in `manifest.json` and publish a matching GitHub release tag like `v1.2.1`. The optional `chrome-web-store` job assembles a clean ZIP and submits the new version to Google after the CRX release job succeeds.
+6. After your store listing has been initially published, bump the version in `manifest.json` and publish a matching GitHub release tag like `v1.4.0`. The optional `chrome-web-store` job assembles a clean ZIP and submits the new version to Google after the CRX release job succeeds.
 
 **Note:** This automated path currently depends on the `packed-release` job succeeding, including its separate `CRX_PRIVATE_KEY_B64` signing secret and GitHub Pages setup. You can always build and manually upload the Web Store ZIP independently using the first section instead.
 

@@ -161,3 +161,8 @@ dialog .hint{display:none}
 .rule-select{min-width:48px;min-height:36px}
 .rule-select input[type="checkbox"]{margin:0!important}
 .enabled-row{gap:9px;min-height:28px;align-items:center}
+
+/* Export selection always stays on the right side of its corresponding Export button. */
+.export-pair { display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; }
+.export-pair .rule-select { width:43px; min-width:43px; margin:0; }
+.export-pair .rule-select input[type="checkbox"] { margin:0!important; }

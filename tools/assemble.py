@@ -38,8 +38,12 @@ def patch(folder,path,func):
     target.write_text(patched,encoding="utf-8")
 
 def filter_background(s):
-    s=replace_once(s,"importScripts('core.js');","importScripts('filter/core.js', 'filter_mode.js');","filter/background.js")
+    s=replace_once(s,"importScripts('core.js');","importScripts('filter/core.js', 'filter_mode.js', 'filter-new-defaults.js');","filter/background.js")
     s=replace_once(s,"'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites'","'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites', 'siteListMode'","filter/background.js")
+    # Adding a word from the right-click menu honors the same saved new-word
+    # defaults as the options page and compact dropdown.
+    s=replace_once(s,"  const current = await readSettings();\n  await mutateSettings({\n    kind: 'addWord',", "  const current = await readSettings();\n  const defaults = await SWTWordDefaults.load();\n  await mutateSettings({\n    kind: 'addWord',", "filter/background.js context menu")
+    s=replace_once(s,"      replacement: current.defaultReplacement,\n      match: 'exact'", "      replacement: current.defaultReplacement,\n      match: defaults.match,\n      repeated: defaults.repeated,\n      separators: defaults.separators", "filter/background.js context menu")
     start=s.index("  chrome.contextMenus.removeAll(() => {")
     end=s.index("\n});",start)
     # Keep the onInstalled initialization, but centralize context menus.
@@ -82,13 +86,16 @@ def main():
     patch("filter","popup.js",lambda s:s.replace("files: ['filter/core.js', 'filter/content.js']","files: ['filter/core.js', 'unicode_filter.js', 'filter_mode.js', 'filter/content.js']"))
     patch("filter","sidebar.js",filter_sidebar)
     patch("filter","options.js",lambda s:s.replace("await mutate({ kind: 'replaceSettings', settings: imported });","await SWTBackup.mergeFilter(imported); await getSettings();"))
+    # After adding a new filter, reset the creation controls to the user's
+    # saved defaults instead of hard-coding exact / false / false.
+    patch("filter","options.js",lambda s:replace_once(s,"    els.newMatch.value = 'exact';\\n    els.newRepeated.checked = false;\\n    els.newSeparators.checked = false;", "    const defaults = await SWTWordDefaults.load();\\n    SWTWordDefaults.useInForm(document, defaults);", "filter/options.js addWord"))
     # Mark upgraded content contexts so popup recovery injects the latest filtering adapters.
     patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 2,","filter/content.js"))
     patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script>',"filter/popup.html"))
     patch("filter","popup.html",lambda s:s.replace('<link rel="stylesheet" href="popup.css">','<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="../toggle-switches.css">'))
     patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css"><link rel="stylesheet" href="../toggle-switches.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))
-    patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter_mode.js"></script>',"filter/options.html"))
-    patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script>',"filter/options.html"))
+    patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter_mode.js"></script><script src="../filter-new-defaults.js"></script>',"filter/options.html"))
+    patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script><script src="../filter-new-defaults-ui.js"></script>',"filter/options.html"))
     patch("rules","background.js",rules_background)
     patch("rules","popup.js",pop_rules)
     patch("mhtml","background.js",mhtml_background)

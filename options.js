@@ -222,8 +222,12 @@ function renderEditorList(root, rules, type) {
     del.textContent = "Delete";
     del.addEventListener("click", () => deleteRule(type, rule.id));
 
-    actions.prepend(pick, toggle);
-    actions.append(exportOne, edit, del);
+    // Keep the selection toggle immediately to the right of its Export button.
+    const exportGroup = document.createElement("span");
+    exportGroup.className = "export-pair";
+    exportGroup.append(exportOne, pick);
+    actions.prepend(toggle);
+    actions.append(exportGroup, edit, del);
     top.append(info, actions);
     card.append(top);
     root.append(card);

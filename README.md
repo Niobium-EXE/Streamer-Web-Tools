@@ -20,7 +20,7 @@ Existing and newly added **Web Filter** words automatically match common lookali
 
 ## Import and export
 
-The popup has separate JSON import/export buttons for **Filter** and **Site Rules**. Import is a **merge**, not a full replacement:
+The **full settings page** has separate JSON import/export buttons for **Filter** and **Site Rules** (the compact dropdown no longer has a Backup tab). Import is a **merge**, not a full replacement:
 
 - Matching filter words (case-insensitive, normalized Unicode) are updated with the imported entry, keeping their existing identifiers.
 - Nonmatching filter words remain untouched. Nonmatching imported words are added.
@@ -98,3 +98,9 @@ Selected-rule files include original IDs, titles, matching websites, CSS selecto
 The Web Filter **Words and phrases** table now scrolls within a roughly 430px-tall area; its headings remain visible while scrolling long lists. On narrow layouts where the editor shows rule cards, those cards scroll inside the same area instead of stretching the entire settings page.
 
 All ordinary checkboxes in the combined popup, Site Rule Runner editor, and Web Filter settings now appear as sliding **on/off switches**. Existing Site Rule Runner switches keep their original styling, avoiding duplicate sliders. Rule selection, repeat-letter, separator, enabled-state, and replacement-option controls retain their original behavior and saved values. This is a purely visual layout update: it doesn't reset or change any stored configurations.
+
+## New-filter defaults and compact popup (v1.4.2)
+
+The Web Filter settings page now includes a **Defaults for new filters** panel near its bottom. Choose the match type (Exact, Partial, Whole containing word, or Regular expression) and toggle Repeat letters or Allow separators. Changes save automatically under `swtNewWordDefaults` in local extension storage and are used for **new words only**, whether added through the full editor, the compact dropdown, or the right-click **Add selection** action. Changing these preferences never changes existing saved words, replacements, or the website list.
+
+In the CSS and JavaScript rule lists, the **Select for export** switch now sits immediately to the **right** of each rule's **Export** button. The compact extension popup now has only Web Filter and Site Rules tabs. Import/export remains available in full settings. The current website's long hostname has been removed from the popup header; site-based controls still work internally.

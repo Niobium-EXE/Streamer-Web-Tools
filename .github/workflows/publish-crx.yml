@@ -53,6 +53,9 @@ jobs:
       - name: Test filter modes
         run: node tools/test_filter_mode.js
 
+      - name: Test selective rule exports
+        run: node tools/test_rule_export.js
+
       - name: Build signed CRX and update manifest
         shell: bash
         env:

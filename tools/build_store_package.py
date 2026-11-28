@@ -12,7 +12,7 @@ import zipfile
 ROOT_FILES = (
     "background.js", "popup.html", "popup.css", "popup.js",
     "options.html", "options.css", "options.js", "options-shell.js",
-    "sidebar.html", "filter-embedded.css", "toggle-switches.css", "unicode_filter.js", "filter_mode_ui.js", "filter_mode.js", "filter-help.js", "filter-new-defaults.js", "filter-new-defaults-ui.js", "terms.html", "terms.css"
+    "sidebar.html", "filter-embedded.css", "toggle-switches.css", "unicode_filter.js", "filter-regex-affixes.js", "filter_mode_ui.js", "filter_mode.js", "filter-help.js", "filter-new-defaults.js", "filter-new-defaults-ui.js", "terms.html", "terms.css"
 )
 RUNTIME_DIRS = ("filter", "rules", "mhtml", "shared")
 OPTIONAL_DIRS = ("branding",)

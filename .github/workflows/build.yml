@@ -22,6 +22,8 @@ jobs:
           test -f unicode_filter.js
           test -f filter_mode.js
           test -f filter_mode_ui.js
+          test -f toggle-switches.css
+          node tools/test_toggle_ui.js
           node --check unicode_filter.js
           node tools/test_unicode_filter.js
           node tools/test_filter_mode.js
@@ -51,6 +53,7 @@ jobs:
             options-shell.js
             options.css
             filter-embedded.css
+            toggle-switches.css
             unicode_filter.js
             filter_mode.js
             filter_mode_ui.js

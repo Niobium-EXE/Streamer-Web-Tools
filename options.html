@@ -1,9 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Streamer Web Tools — Settings</title>
+  <title>Streamer Web Tools · Settings</title>
   <link rel="stylesheet" href="rules/ui.css">
   <link rel="stylesheet" href="rules/options.css">
   <link rel="stylesheet" href="options.css">
@@ -12,56 +12,117 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <img src="rules/icons/active-48.png" alt="">
-        <div><strong>Streamer Web Tools</strong><span>Extension settings</span></div>
+        <div class="app-monogram" aria-hidden="true">S</div>
+        <div class="brand-copy"><strong>Streamer Web Tools</strong><span>Control center</span></div>
       </div>
-      <nav>
-        <button class="nav active" data-section="css">CSS Hide Rules <span id="cssCount">0</span></button>
-        <button class="nav" data-section="js">JavaScript Rules <span id="jsCount">0</span></button>
-        <button class="nav" data-section="filter">Web Filter</button>
-        <button class="nav" data-section="data">Import & Export</button>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Settings sections">
+        <button class="nav active" data-section="overview" type="button"><span class="nav-title"><span class="nav-letter">01</span> Overview</span></button>
+        <button class="nav" data-section="css" type="button"><span class="nav-title"><span class="nav-letter">02</span> CSS Hide Rules</span><span id="cssCount" class="nav-count">0</span></button>
+        <button class="nav" data-section="js" type="button"><span class="nav-title"><span class="nav-letter">03</span> JavaScript Rules</span><span id="jsCount" class="nav-count">0</span></button>
+        <button class="nav" data-section="filter" type="button"><span class="nav-title"><span class="nav-letter">04</span> Web Filter</span></button>
+        <button class="nav" data-section="data" type="button"><span class="nav-title"><span class="nav-letter">05</span> Import &amp; Export</span></button>
       </nav>
-      <div class="sidebar-foot"><a href="terms.html" target="_blank" rel="noopener noreferrer" style="color:#aeb6c2;text-decoration:underline">Non-commercial use · Terms</a><div style="margin-top:8px">Version 1.3.1</div></div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-shortcut"><strong>Tip</strong> <span class="help-wrap"><button class="info-button" type="button" aria-label="How to move rules between browsers" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Use the Import &amp; Export section for complete backups, or select individual CSS/JS rules to export only what you need.</span></span></div>
+        <a class="sidebar-terms" href="terms.html" target="_blank" rel="noopener noreferrer">Non-commercial terms</a>
+        <span class="sidebar-version">Version 1.4.0</span>
+      </div>
     </aside>
 
     <main class="content">
-      <section id="section-css" class="section">
-        <div class="section-head">
-          <div><h1>CSS Hide Rules</h1><p>Hide elements on matching websites using a class name or any CSS selector. Rules can have optional titles to make them easy to recognize.</p></div>
-          <button id="newCss" class="btn primary">New CSS rule</button>
+      <section id="section-overview" class="section">
+        <div class="section-head"><div>
+          <div class="eyebrow">YOUR WORKSPACE</div>
+          <h1>Overview <span class="help-wrap"><button class="info-button" type="button" aria-label="About this dashboard" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Manage your website rules, edit live text filtering, and export only the configuration you want. Changes to rules are saved in this browser.</span></span></h1>
+          <p class="section-subtitle">Your tools, all in one place.</p>
+        </div></div>
+        <div class="overview-grid">
+          <button type="button" class="overview-card" data-go="css"><span class="metric-label">CSS HIDE RULES</span><strong id="overviewCssCount">0</strong><span class="metric-action">Manage CSS rules <b aria-hidden="true">→</b></span></button>
+          <button type="button" class="overview-card" data-go="js"><span class="metric-label">JAVASCRIPT RULES</span><strong id="overviewJsCount">0</strong><span class="metric-action">Manage scripts <b aria-hidden="true">→</b></span></button>
+          <button type="button" class="overview-card" data-go="filter"><span class="metric-label">WEB FILTER</span><strong id="overviewFilterStatus">—</strong><span class="metric-action">Edit word filters <b aria-hidden="true">→</b></span></button>
         </div>
-        <div class="toolbar"><input id="cssSearch" type="search" placeholder="Search titles, websites, or selectors"></div>
+        <div class="overview-row">
+          <article class="panel overview-panel">
+            <div class="card-heading"><h2>Quick actions</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Quick actions" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Create a new CSS or JavaScript rule, or jump to the full filter settings. Every new rule can have an optional title.</span></span></div>
+            <div class="quick-actions">
+              <button type="button" class="btn primary" data-start-rule="css">New CSS rule</button>
+              <button type="button" class="btn" data-start-rule="js">New JavaScript rule</button>
+              <button type="button" class="btn" data-go="filter">Web Filter settings</button>
+            </div>
+          </article>
+          <article class="panel overview-panel">
+            <div class="card-heading"><h2>Backups</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="About backups" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Full backups include all saved CSS and JavaScript rules. You can also tick specific rules in their sections and export only the selection. Imports merge into your existing configuration.</span></span></div>
+            <p class="short-copy">Export everything or just the rules you select.</p>
+            <button type="button" class="btn" data-go="data">Open backups</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="section-css" class="section hidden">
+        <div class="section-head"><div><div class="eyebrow">SITE RULE RUNNER</div>
+          <h1>CSS Hide Rules <span class="help-wrap"><button class="info-button" type="button" aria-label="About CSS hide rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Hide page elements with CSS class names or selectors. Each rule runs only on matching websites. Add a title to make a rule easy to find later.</span></span></h1>
+          <p class="section-subtitle">Choose what stays out of view.</p>
+        </div><button id="newCss" type="button" class="btn primary">+ New rule</button></div>
+        <div class="toolbar rules-toolbar">
+          <label class="search-field" for="cssSearch"><span class="visually-hidden">Search CSS rules</span><input id="cssSearch" type="search" placeholder="Search CSS rules…" autocomplete="off"></label>
+          <div class="selection-buttons">
+            <button id="cssSelectVisible" type="button" class="btn small">Select visible</button>
+            <button id="cssClearSelection" type="button" class="btn small">Clear</button>
+            <button id="cssExportSelected" type="button" class="btn primary small" disabled>Export selected (0)</button>
+            <span class="help-wrap"><button class="info-button" type="button" aria-label="Export selected CSS rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Check any CSS rules you want to share. Select visible checks only rules matching your current search. Export selected saves just those CSS rules, preserving title, website, selector and enabled state.</span></span>
+          </div>
+        </div>
+        <div class="rule-summary" id="cssSummary" role="status" aria-live="polite">0 rules</div>
         <div id="allCssRules" class="editor-list"></div>
       </section>
 
       <section id="section-js" class="section hidden">
-        <div class="section-head">
-          <div><h1>JavaScript Rules</h1><p>Run custom JavaScript on matching page loads, or test edited code immediately on matching open tabs.</p></div>
-          <button id="newJs" class="btn primary">New JavaScript rule</button>
-        </div>
+        <div class="section-head"><div><div class="eyebrow">SITE RULE RUNNER</div>
+          <h1>JavaScript Rules <span class="help-wrap"><button class="info-button" type="button" aria-label="About JavaScript rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Create website-specific JavaScript scripts. These run on matching pages when enabled. Run now tests your script on matching open tabs. Only run code you trust.</span></span></h1>
+          <p class="section-subtitle">Automate the sites you choose.</p>
+        </div><button id="newJs" type="button" class="btn primary">+ New rule</button></div>
         <div id="jsRuntimeStatus" class="runtime-card"></div>
-        <div class="toolbar"><input id="jsSearch" type="search" placeholder="Search titles, websites, or JavaScript"></div>
+        <div class="toolbar rules-toolbar">
+          <label class="search-field" for="jsSearch"><span class="visually-hidden">Search JavaScript rules</span><input id="jsSearch" type="search" placeholder="Search JavaScript rules…" autocomplete="off"></label>
+          <div class="selection-buttons">
+            <button id="jsSelectVisible" type="button" class="btn small">Select visible</button>
+            <button id="jsClearSelection" type="button" class="btn small">Clear</button>
+            <button id="jsExportSelected" type="button" class="btn primary small" disabled>Export selected (0)</button>
+            <span class="help-wrap"><button class="info-button" type="button" aria-label="Export selected JavaScript rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Check any JavaScript rules you want to share. Select visible checks only matching search results. Export selected downloads the selected JavaScript rules and keeps their code, titles, sites and enabled states.</span></span>
+          </div>
+        </div>
+        <div class="rule-summary" id="jsSummary" role="status" aria-live="polite">0 rules</div>
         <div id="allJsRules" class="editor-list"></div>
       </section>
 
       <section id="section-filter" class="section hidden">
-        <div class="section-head"><div><h1>Web Filter</h1><p>Manage filtered words, live replacements, matching options, allowlists, and site exclusions. Changes take effect without refreshing the page.</p></div></div>
+        <div class="section-head"><div><div class="eyebrow">LIVE WEB FILTER</div>
+          <h1>Web Filter <span class="help-wrap"><button class="info-button" type="button" aria-label="About the Web Filter" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Set words to replace as pages update. Site Blacklist filters everywhere except listed sites; Site Whitelist filters only listed sites. Import or export your filter settings from the Backup section.</span></span></h1>
+          <p class="section-subtitle">Make text look the way you want.</p>
+        </div></div>
         <iframe id="filterSettingsFrame" class="filter-settings-frame" title="Web Filter settings" src="filter/options.html?swt_embed=1"></iframe>
       </section>
 
       <section id="section-data" class="section hidden">
-        <div class="section-head"><div><h1>Import & Export</h1><p>Keep independent backups for Web Filter and Site Rules. Importing merges new entries and updates only duplicates.</p></div></div>
-        <h2 class="data-heading">Site Rule Runner</h2>
+        <div class="section-head"><div><div class="eyebrow">YOUR CONFIGURATION</div>
+          <h1>Import &amp; Export <span class="help-wrap"><button class="info-button" type="button" aria-label="How imports and exports work" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Full exports contain all saved settings for the selected tool. Imports add new entries and update matching entries without deleting unrelated data. To export individual CSS or JS rules, use the selection checkboxes or Export button in their rule lists.</span></span></h1>
+          <p class="section-subtitle">Keep your settings safe and portable.</p>
+        </div></div>
+        <div class="data-heading-row"><h2 class="data-heading">Site Rules</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Site Rule Runner backups" aria-expanded="false">i</button><span class="help-popover" role="tooltip">A site-rule backup is a JSON file containing CSS and JavaScript rules. Export selected rules from their lists; the same importer accepts selective and full backups.</span></span></div>
         <div class="data-grid">
-          <article class="panel"><h2>Export configuration</h2><p>Downloads one JSON file containing every rule, title, and enabled state.</p><button id="optionsExport" class="btn primary">Export config</button></article>
-          <article class="panel"><h2>Import site rules</h2><p>Add new CSS and JavaScript rules and update duplicates. Unrelated rules remain untouched.</p><button id="optionsImport" class="btn">Choose config file</button><input id="optionsFile" type="file" accept="application/json,.json" hidden></article>
-          <article class="panel danger-zone"><h2>Delete all rules</h2><p>Clears all saved CSS and JavaScript rules from this browser.</p><button id="deleteAll" class="btn danger">Delete all rules</button></article>
+          <article class="panel"><div class="card-heading"><h2>Full backup</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Full rules backup" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Download every saved CSS and JavaScript rule, including titles, websites, code/selectors and enabled states.</span></span></div><button id="optionsExport" type="button" class="btn primary">Export all site rules</button></article>
+          <article class="panel"><div class="card-heading"><h2>Import rules</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Rule import merge" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Import an existing Site Rule Runner JSON file, including individual-rule and selected-rule exports. Matching rules update, while unrelated rules remain saved.</span></span></div><button id="optionsImport" type="button" class="btn">Choose JSON file</button><input id="optionsFile" type="file" accept="application/json,.json" hidden></article>
+          <article class="panel"><div class="card-heading"><h2>Selected rules</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Export chosen rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Select CSS and JavaScript rules from their lists. Return here to export all your currently selected rules together in one JSON file.</span></span></div><button id="exportMixedSelected" type="button" class="btn">Export selected (0)</button></article>
         </div>
-        <h2 class="data-heading">Web Filter</h2>
+        <div class="data-heading-row"><h2 class="data-heading">Web Filter</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Filter backup" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Web Filter has its own JSON backup, separate from the CSS and JavaScript rules. Import merges entries and preserves your existing global preferences.</span></span></div>
         <div class="data-grid">
-          <article class="panel"><h2>Export filter settings</h2><p>Save filtered words, replacements, allowlist, site exclusions, and preferences in a JSON backup.</p><button id="filterExport" class="btn primary">Export filter</button></article>
-          <article class="panel"><h2>Import filter settings</h2><p>Merge Web Filter or Advanced Profanity Filter JSON. Add new words and update matching entries without clearing other settings.</p><button id="filterImport" class="btn">Choose filter file</button><input id="filterFile" type="file" accept="application/json,.json" hidden></article>
+          <article class="panel"><div class="card-heading"><h2>Export filter</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Export Web Filter" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Save filtered words, replacements, allowed words, site blacklist/whitelist mode and website list.</span></span></div><button id="filterExport" type="button" class="btn primary">Export filter</button></article>
+          <article class="panel"><div class="card-heading"><h2>Import filter</h2><span class="help-wrap"><button class="info-button" type="button" aria-label="Import Web Filter" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Merge a Web Filter or Advanced Profanity Filter JSON configuration. Existing unrelated filter words and your global preferences remain.</span></span></div><button id="filterImport" type="button" class="btn">Choose JSON file</button><input id="filterFile" type="file" accept="application/json,.json" hidden></article>
         </div>
+        <details class="danger-details"><summary>Advanced options <span class="help-wrap"><button class="info-button" type="button" aria-label="Delete all site rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">This removes every saved CSS and JavaScript rule, not just selected ones. Export a backup first. Filtered words are not deleted by this control.</span></span></summary>
+          <div class="danger-actions"><span>Remove all CSS and JavaScript rules in this browser.</span><button id="deleteAll" type="button" class="btn danger">Delete all site rules</button></div>
+        </details>
         <p id="backupStatus" class="backup-status" role="status" aria-live="polite"></p>
       </section>
     </main>
@@ -69,17 +130,19 @@
 
   <dialog id="ruleDialog">
     <form method="dialog" id="ruleForm" class="dialog-card">
-      <div class="dialog-head"><div><h2 id="dialogTitle">Edit rule</h2><p id="dialogHelp"></p></div><button id="closeDialog" type="button" class="btn icon-btn" aria-label="Close">×</button></div>
+      <div class="dialog-head">
+        <div><div class="eyebrow">SITE RULE EDITOR</div><h2 id="dialogTitle">Edit rule</h2><p id="dialogHelp" class="visually-hidden"></p></div>
+        <button id="closeDialog" type="button" class="btn icon-btn" aria-label="Close dialog">×</button>
+      </div>
       <input id="editType" type="hidden"><input id="editId" type="hidden">
-      <div><label for="editTitle">Title</label><input id="editTitle" maxlength="120" placeholder="Optional name for this rule"><div class="hint">For example: Hide sidebar ads, Blue chat messages, or Fix page controls.</div></div>
-      <div><label for="editPattern">Website</label><input id="editPattern" required placeholder="example.com or *://*.example.com/*"><div class="hint">Examples: example.com, example.com/account/*, https://example.com/*, *://*.example.com/*, &lt;all_urls&gt;</div></div>
-      <div id="selectorField"><label for="editSelector">CSS class or selector</label><input id="editSelector" placeholder="ad-banner or .sidebar .promo"><div class="hint">A simple class name is automatically converted to .class-name.</div></div>
-      <div id="codeField"><label for="editCode">JavaScript</label><textarea id="editCode" rows="12" placeholder="// JavaScript to run on matching pages"></textarea></div>
+      <div class="form-field"><div class="field-label"><label for="editTitle">Title</label><span class="help-wrap"><button class="info-button" type="button" aria-label="About rule titles" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Optional friendly name so you can recognize the rule in your library. For example, Hide sidebar ads or Blue chat.</span></span></div><input id="editTitle" maxlength="120" placeholder="Give this rule a name (optional)"></div>
+      <div class="form-field"><div class="field-label"><label for="editPattern">Website</label><span class="help-wrap"><button class="info-button" type="button" aria-label="About website patterns" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Enter example.com for that site, or a browser match pattern such as *://*.example.com/* to include subdomains. You can also use &lt;all_urls&gt; to match all eligible websites.</span></span></div><input id="editPattern" required placeholder="example.com or *://*.example.com/*"></div>
+      <div id="selectorField" class="form-field"><div class="field-label"><label for="editSelector">CSS class or selector</label><span class="help-wrap"><button class="info-button" type="button" aria-label="About CSS selectors" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Type ad-banner to hide elements with that class, or a full CSS selector such as .sidebar .promo.</span></span></div><input id="editSelector" placeholder=".element-to-hide"></div>
+      <div id="codeField" class="form-field"><div class="field-label"><label for="editCode">JavaScript</label><span class="help-wrap"><button class="info-button" type="button" aria-label="About JavaScript rules" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Enter JavaScript that runs on matching websites. This can interact with website content. Use code you trust.</span></span></div><textarea id="editCode" rows="12" placeholder="// Your JavaScript code"></textarea></div>
       <div id="liveField" class="live-field hidden">
-        <div class="live-head"><div><strong>Live editing</strong><span>Test the code currently in the editor without saving or reloading the page.</span></div><button id="runNow" type="button" class="btn">Run now</button></div>
-        <label class="enabled-row"><input id="editApplyNow" type="checkbox"> Apply the saved code immediately to matching open tabs</label>
-        <div id="liveStatus" class="live-status"></div>
-        <div class="hint">Running a new version does not automatically undo DOM changes, event listeners, timers, or other side effects left by an earlier run.</div>
+        <div class="live-head"><div class="field-label"><strong>Live editing</strong><span class="help-wrap"><button class="info-button" type="button" aria-label="About live editing" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Run the current editor code without saving it or reloading the page. Running new code does not undo DOM changes, event listeners or timers from earlier runs.</span></span></div><button id="runNow" type="button" class="btn">Run now</button></div>
+        <label class="enabled-row"><input id="editApplyNow" type="checkbox"> Apply saved code now</label>
+        <div id="liveStatus" class="live-status" role="status" aria-live="polite"></div>
       </div>
       <label class="enabled-row"><input id="editEnabled" type="checkbox"> Enabled</label>
       <div class="dialog-actions"><button id="cancelDialog" type="button" class="btn">Cancel</button><button id="saveRule" type="submit" class="btn primary">Save rule</button></div>
@@ -89,6 +152,7 @@
   <script src="rules/shared.js"></script>
   <script src="filter/core.js"></script>
   <script src="shared/backup.js"></script>
+  <script src="shared/rule-export.js"></script>
   <script src="options.js"></script>
   <script src="options-shell.js"></script>
 </body>

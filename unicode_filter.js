@@ -1,7 +1,8 @@
 /* Streamer Web Tools Unicode lookalike matching adapter.
  * Runs after the original Live Profanity Filter core on every filtering page.
  * Adds no settings and does not touch chrome.storage: existing rules work as-is.
- * User-authored regex rules keep their original matching semantics.
+ * Regex expressions with metacharacters keep their original semantics.
+ * Plain-word regex patterns also get Unicode lookalike recognition.
  */
 (() => {
   'use strict';
@@ -94,7 +95,9 @@
   const originalCompileRules = Core.compileRules;
   Core.compileRules = function compileUnicodeAwareRules(settings) {
     return originalCompileRules(settings).map(rule => {
-      if (rule.match === 'regex') return rule;
+      // Plain-word regex patterns are treated as Unicode-aware literal
+      // words, but more complex regex syntax is never rewritten.
+      if (rule.match === 'regex' && !/^[\p{L}\p{N}\p{M}]+$/u.test(rule.word)) return rule;
       try {
         const phrase = unicodePhrase(rule);
         let source = phrase;

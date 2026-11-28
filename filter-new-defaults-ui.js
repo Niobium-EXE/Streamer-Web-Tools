@@ -11,8 +11,8 @@
       <div>
         <h2>Defaults for new filters</h2>
         <span class="swt-new-defaults-info" tabindex="0" role="note"
-          title="These settings apply only when creating a new word or phrase, including from the dropdown or right-click menu. They do not change any saved filters."
-          aria-label="These settings apply to new filters only; existing entries are unchanged.">i</span>
+          title="Regex is the default for new filters. Regex rules keep unmatched prefixes/suffixes in backticks (for example, ass → butt makes assing → butt`ing`). These options affect new filters only and do not change saved entries."
+          aria-label="Regex is the default. Regex matches preserve extra prefix or suffix letters inside backticks. Existing entries are unchanged.">i</span>
       </div>
       <span id="swtDefaultsStatus" role="status" aria-live="polite">Loading…</span>
     </div>

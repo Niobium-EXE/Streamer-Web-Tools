@@ -24,6 +24,7 @@ jobs:
           test -f filter_mode_ui.js
           test -f toggle-switches.css
           node tools/test_toggle_ui.js
+          node tools/test_new_filter_defaults.js
           node --check unicode_filter.js
           node tools/test_unicode_filter.js
           node tools/test_filter_mode.js
@@ -58,6 +59,8 @@ jobs:
             filter_mode.js
             filter_mode_ui.js
             filter-help.js
+            filter-new-defaults.js
+            filter-new-defaults-ui.js
             shared/
             filter/
             rules/

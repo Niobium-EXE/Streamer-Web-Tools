@@ -59,6 +59,9 @@ jobs:
       - name: Test filter entry defaults
         run: node tools/test_new_filter_defaults.js
 
+      - name: Test regex matching and affix formatting
+        run: node tools/test_regex_affixes.js
+
       - name: Build signed CRX and update manifest
         shell: bash
         env:

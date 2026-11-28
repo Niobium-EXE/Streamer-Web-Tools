@@ -112,3 +112,7 @@ In the CSS and JavaScript rule lists, the **Select for export** switch now sits 
 In **Regex** mode, when a pattern matches part of a larger word, the unmatched prefix and/or suffix is preserved and wrapped in backticks. For example, a regex word `ass` with replacement `butt` transforms `assing` into `butt\`ing\``, `unass` into `\`un\`butt`, and `unassing` into `\`un\`butt\`ing\``. If **Surround replacements with brackets** is enabled, `assing` becomes `[butt]\`ing\``. Case preservation, the allowlist, and existing replacement choices continue to work.
 
 Regex expressions containing syntax (such as `a.s` or `foo(bar)\\1`) keep their original meaning. Plain-word regex patterns also receive the existing Unicode lookalike matching (so a regex for `cock` catches `cocķ`). Regex without a match leaves the text untouched. Other match types (Exact, Partial, Whole containing word) behave as before.
+
+## New-filter defaults are now visible (v1.4.4)
+
+Open **Full settings → Web Filter**. The **Defaults for new filters** panel appears prominently **above the embedded word list**, immediately after the Web Filter heading. It lets you choose Regex (the initial default), Exact, Partial or Whole containing word and toggle repeated letters or separators. Saving is automatic and synchronized with the embedded word editor, the popup, and the right-click Add selection action. An existing saved default choice remains unchanged. The old panel inserted at the bottom of the embedded filter frame has been removed to avoid double scroll regions and invisible settings.

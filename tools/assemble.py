@@ -81,9 +81,19 @@ def main():
         target=ROOT/folder
         if target.exists():shutil.rmtree(target)
         download_source(folder,repo)
+    # Keep the upstream regex engine and its allowlist behavior, but use a
+    # dedicated replacement branch for regex matches with word affixes.
+    patch("filter","core.js",lambda s:replace_once(s,
+        "      output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));",
+        "      if (rule.match === 'regex' && globalThis.SWTRegexAffix) {\\n"
+        "        output = globalThis.SWTRegexAffix.replace(output, rule, settings, chooseReplacement);\\n"
+        "      } else {\\n"
+        "        output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));\\n"
+        "      }",
+        "filter/core.js regex-affix replacement"))
     patch("filter","background.js",filter_background)
     patch("filter","popup.js",pop_filter)
-    patch("filter","popup.js",lambda s:s.replace("files: ['filter/core.js', 'filter/content.js']","files: ['filter/core.js', 'unicode_filter.js', 'filter_mode.js', 'filter/content.js']"))
+    patch("filter","popup.js",lambda s:s.replace("files: ['filter/core.js', 'filter/content.js']","files: ['filter/core.js', 'unicode_filter.js', 'filter-regex-affixes.js', 'filter_mode.js', 'filter/content.js']"))
     patch("filter","sidebar.js",filter_sidebar)
     patch("filter","options.js",lambda s:s.replace("await mutate({ kind: 'replaceSettings', settings: imported });","await SWTBackup.mergeFilter(imported); await getSettings();"))
     # After adding a new filter, reset the creation controls to the user's
@@ -91,10 +101,10 @@ def main():
     patch("filter","options.js",lambda s:replace_once(s,"    els.newMatch.value = 'exact';\n    els.newRepeated.checked = false;\n    els.newSeparators.checked = false;", "    const defaults = await SWTWordDefaults.load();\n    SWTWordDefaults.useInForm(document, defaults);", "filter/options.js addWord"))
     # Mark upgraded content contexts so popup recovery injects the latest filtering adapters.
     patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 2,","filter/content.js"))
-    patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script>',"filter/popup.html"))
+    patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter-regex-affixes.js"></script>',"filter/popup.html"))
     patch("filter","popup.html",lambda s:s.replace('<link rel="stylesheet" href="popup.css">','<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="../toggle-switches.css">'))
     patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css"><link rel="stylesheet" href="../toggle-switches.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))
-    patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter_mode.js"></script><script src="../filter-new-defaults.js"></script>',"filter/options.html"))
+    patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter-regex-affixes.js"></script><script src="../filter_mode.js"></script><script src="../filter-new-defaults.js"></script>',"filter/options.html"))
     patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script><script src="../filter-new-defaults-ui.js"></script>',"filter/options.html"))
     patch("rules","background.js",rules_background)
     patch("rules","popup.js",pop_rules)

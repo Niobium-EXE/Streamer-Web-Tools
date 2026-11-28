@@ -51,8 +51,20 @@ async function main() {
   assert.equal(reset.repeated,false);
 
   const options = read('filter/options.html');
-  assert.match(options,/filter-new-defaults-ui.js/);
+  const parent = read('options.html');
   assert.match(options,/filter-new-defaults.js/);
+  assert.doesNotMatch(options,/filter-new-defaults-ui.js/, 'Do not nest the settings panel inside the iframe');
+  assert.match(parent,/id="swtWordDefaults"/);
+  assert.match(parent,/id="swtDefaultMatch"/);
+  assert.match(parent,/id="swtDefaultRepeated"/);
+  assert.match(parent,/id="swtDefaultSeparators"/);
+  assert.match(parent,/<script src="filter-new-defaults.js"><\/script>/);
+  assert.match(parent,/<script src="filter-new-defaults-ui.js"><\/script>/);
+  assert.ok(parent.indexOf('id="swtWordDefaults"') < parent.indexOf('id="filterSettingsFrame"'),
+    'New filter defaults should appear above the word editor iframe');
+  assert.match(read('filter-new-defaults-ui.js'),/frame.addEventListener\('load'/);
+  assert.match(read('filter-new-defaults-ui.js'),/defaults.save/);
+  assert.match(read('options.css'),/\.swt-defaults-card/);
   assert.match(read('filter/options.js'),/SWTWordDefaults\.useInForm/);
   assert.match(read('filter/background.js'),/SWTWordDefaults\.load/);
   assert.match(read('filter-embedded.css'),/swt-new-defaults/);

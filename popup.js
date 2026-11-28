@@ -6,7 +6,6 @@ let settings = Core.defaultSettings();
 let siteConfig = {cssRules:[], jsRules:[]};
 let currentTab = null;
 let hostname = '';
-let importTarget = '';
 
 const MODE_HELP = {
   blacklist: 'Blacklist: filter every website except the domains on your list.',
@@ -226,7 +225,11 @@ function attachEvents() {
     if(!word)return;
     if(settings.words.some(x=>x.word.normalize('NFKC').toLowerCase()===word.normalize('NFKC').toLowerCase()))
       throw Error('That word is already saved. Edit its existing entry instead.');
-    await mutate({kind:'addWord',entry:{word,replacement:$('newReplacement').value,match:'exact'}});
+    const defaults=await SWTWordDefaults.load();
+    await mutate({kind:'addWord',entry:{
+      word,replacement:$('newReplacement').value,
+      match:defaults.match,repeated:defaults.repeated,separators:defaults.separators
+    }});
     $('newWord').value='';$('newReplacement').value='';
     status('Word added. Open pages update automatically.');
   });});
@@ -286,34 +289,6 @@ function attachEvents() {
       status('MHTML capture started. Check your Downloads.');
     }finally{$('save').disabled=false;}
   }));
-  $('exportFilter').addEventListener('click',()=>run(async()=>{
-    await loadFilter();
-    SWTBackup.download('streamer-web-filter.json',settings);
-    status('Web Filter config exported.');
-  }));
-  $('exportRules').addEventListener('click',()=>run(async()=>{
-    await loadRules();
-    SWTBackup.download('streamer-site-rules.json',siteConfig);
-    status('Site Rules config exported.');
-  }));
-  $('importFilter').addEventListener('click',()=>{importTarget='filter';$('file').click();});
-  $('importRules').addEventListener('click',()=>{importTarget='rules';$('file').click();});
-  $('file').addEventListener('change',()=>{
-    const file=$('file').files?.[0];
-    $('file').value='';
-    if(!file)return;
-    run(async()=>{
-      const raw=JSON.parse(await file.text());
-      const counts=importTarget==='filter'
-        ? await SWTBackup.mergeFilter(raw)
-        : await SWTBackup.mergeRules(raw);
-      if(importTarget==='filter')await loadFilter();
-      else await loadRules();
-      status((importTarget==='filter'?'Web Filter':'Site Rules')+
-        ': '+counts.added+' added, '+counts.updated+' updated. Others preserved.');
-    });
-  });
-
   chrome.storage.onChanged.addListener((changes,area)=>{
     if(area!=='local')return;
     if(changes.settings){
@@ -336,7 +311,6 @@ async function init() {
     [currentTab]=await chrome.tabs.query({active:true,currentWindow:true});
     hostname=new URL(currentTab?.url||'').hostname;
   }catch(_){hostname='';}
-  $('siteName').textContent=hostname||'Browser page';
   $('ruleSite').value=hostname||'';
   await Promise.all([loadFilter(),loadRules()]);
   reconnectActivePage().catch(()=>{});

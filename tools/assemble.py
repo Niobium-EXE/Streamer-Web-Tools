@@ -88,7 +88,7 @@ def main():
     patch("filter","options.js",lambda s:s.replace("await mutate({ kind: 'replaceSettings', settings: imported });","await SWTBackup.mergeFilter(imported); await getSettings();"))
     # After adding a new filter, reset the creation controls to the user's
     # saved defaults instead of hard-coding exact / false / false.
-    patch("filter","options.js",lambda s:replace_once(s,"    els.newMatch.value = 'exact';\\n    els.newRepeated.checked = false;\\n    els.newSeparators.checked = false;", "    const defaults = await SWTWordDefaults.load();\\n    SWTWordDefaults.useInForm(document, defaults);", "filter/options.js addWord"))
+    patch("filter","options.js",lambda s:replace_once(s,"    els.newMatch.value = 'exact';\n    els.newRepeated.checked = false;\n    els.newSeparators.checked = false;", "    const defaults = await SWTWordDefaults.load();\n    SWTWordDefaults.useInForm(document, defaults);", "filter/options.js addWord"))
     # Mark upgraded content contexts so popup recovery injects the latest filtering adapters.
     patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 2,","filter/content.js"))
     patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script>',"filter/popup.html"))

@@ -27,9 +27,9 @@ async function main() {
   vm.runInContext(read('filter-new-defaults.js'),context,{filename:'filter-new-defaults.js'});
   const defaults = context.SWTWordDefaults;
   assert.equal(defaults.KEY,'swtNewWordDefaults');
-  assert.equal(defaults.normalize({match:'invalid',repeated:1,separators:'true'}).match,'exact');
+  assert.equal(defaults.normalize({match:'invalid',repeated:1,separators:'true'}).match,'regex');
   const first = await defaults.load();
-  assert.equal(first.match,'exact');
+  assert.equal(first.match,'regex');
   assert.equal(first.repeated,false);
   assert.equal(first.separators,false);
   const wordList = JSON.stringify(state.settings);

@@ -25,7 +25,13 @@ jobs:
           node --check unicode_filter.js
           node tools/test_unicode_filter.js
           node tools/test_filter_mode.js
+          test -f shared/rule-export.js
+          test -f filter-help.js
           node --check popup.js
+          node --check options.js
+          node --check options-shell.js
+          node --check filter-help.js
+          node tools/test_rule_export.js
           test -f rules/shared.js
           test -f mhtml/offscreen.html
       - uses: actions/upload-artifact@v4
@@ -48,6 +54,7 @@ jobs:
             unicode_filter.js
             filter_mode.js
             filter_mode_ui.js
+            filter-help.js
             shared/
             filter/
             rules/

@@ -29,6 +29,7 @@ jobs:
           node tools/test_filter_mode.js
           node tools/test_rule_export.js
           node tools/test_toggle_ui.js
+          node tools/test_new_filter_defaults.js
           node --check options.js
           node --check options-shell.js
           node --check filter-help.js
@@ -41,7 +42,7 @@ jobs:
               manifest = json.loads(z.read("manifest.json"))
               assert manifest["options_page"] in names
               assert "key" not in manifest and "update_url" not in manifest
-              assert {"filter/core.js", "rules/shared.js", "mhtml/offscreen.html", "shared/backup.js", "unicode_filter.js", "filter_mode.js", "filter_mode_ui.js", "filter-help.js", "shared/rule-export.js", "toggle-switches.css"} <= names
+              assert {"filter/core.js", "rules/shared.js", "mhtml/offscreen.html", "shared/backup.js", "unicode_filter.js", "filter_mode.js", "filter_mode_ui.js", "filter-help.js", "shared/rule-export.js", "toggle-switches.css", "filter-new-defaults.js", "filter-new-defaults-ui.js"} <= names
           print("Chrome Web Store package checks passed.")
           PY
       - uses: actions/upload-artifact@v4

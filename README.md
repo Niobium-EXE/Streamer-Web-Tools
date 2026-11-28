@@ -39,12 +39,12 @@ This source repository uses an **assembly step** to fetch the upstream extension
 
 ## Packed .crx releases and auto updates
 
-When a GitHub release tag such as `v1.2.1` matches `manifest.json`'s version, the `Publish CRX` workflow can publish the signed CRX and a GitHub Pages `update.xml`.
+When a GitHub release tag such as `v1.4.0` matches `manifest.json`'s version, the `Publish CRX` workflow can publish the signed CRX and a GitHub Pages `update.xml`.
 
 1. Generate a **permanent, dedicated** CRX signing key (never commit it or reuse another extension's signing key).
 2. Set GitHub Actions repository secret `CRX_PRIVATE_KEY_B64` to the **base64-encoded PEM private key**. A new key produces a different extension ID and separate storage.
 3. Enable GitHub Pages with **GitHub Actions** as the publishing source and allow the `github-pages` environment.
-4. Publish a release with tag `v1.2.1`. The workflow signs `Streamer-Web-Tools-v1.2.1.crx`, uploads an unpacked ZIP and publishes the update manifest.
+4. Publish a release with tag `v1.4.0`. The workflow signs `Streamer-Web-Tools-v1.4.0.crx`, uploads an unpacked ZIP and publishes the update manifest.
 
 **Important:** Chrome/Opera can restrict installation and automatic updating of extensions outside their official stores. Signed self-hosted CRX automatic updates work only where browser policy/installation methods permit them. A .crx release is not a way to bypass browser extension security restrictions.
 
@@ -82,3 +82,13 @@ The same list is used in both modes; subdomains are included. The current site's
 ### Cleaner popup
 
 The dropdown no longer embeds the standalone filter and Site Rule Runner popups in nested iframes. It now uses a single scrollable middle section, fixed tool tabs and footer, compact forms for adding/editing filter words, per-rule toggles and JavaScript Run actions, plus separate import/export tools. The dedicated full-page settings interface remains available from **Full settings**.
+
+## Settings dashboard and selected-rule exports (v1.4.0)
+
+The full settings page opens on an **Overview** dashboard with direct links to CSS rules, JavaScript rules, Web Filter and backups. Long explanations now appear in small, keyboard-accessible **(i)** help buttons; hover, focus, or click to read them. The Web Filter editor also uses help buttons in place of long static instructions.
+
+Every CSS and JavaScript rule has its own **Export** button to download a JSON file for that rule. Checkboxes let you select several rules; **Select visible** checks rules shown by the current search, **Clear** removes that type's selection, and **Export selected** downloads only the checked rules. The Import & Export page also offers a combined export of any selected CSS **and** JavaScript rules.
+
+Selected-rule files include original IDs, titles, matching websites, CSS selectors or JavaScript code, and enabled states. They are compatible with the existing merge importer: matching rules update, new rules are added, and unrelated rules remain intact. Selective exports never change saved rules.
+
+**Data continuity:** This release does not reset browser storage. The website blacklist/whitelist mode, Unicode matching, full backups, and existing rule editor behavior are preserved.

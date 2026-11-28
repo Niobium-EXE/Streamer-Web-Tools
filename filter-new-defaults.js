@@ -6,7 +6,7 @@
   'use strict';
   if (globalThis.SWTWordDefaults) return;
   const KEY = 'swtNewWordDefaults';
-  const FALLBACK = Object.freeze({ match:'exact', repeated:false, separators:false });
+  const FALLBACK = Object.freeze({ match:'regex', repeated:false, separators:false });
   const MATCHES = new Set(['exact','partial','whole','regex']);
   const normalize = value => ({
     match: MATCHES.has(value?.match) ? value.match : FALLBACK.match,

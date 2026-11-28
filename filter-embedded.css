@@ -25,3 +25,14 @@ th,td{border-color:var(--swt-border)!important}
 .swt-mode-help summary{cursor:pointer;color:#a9c8f5;font-weight:650}
 .swt-mode-help p{font-size:12px;margin:8px 0 0;line-height:1.5}
 #swtSiteHint{color:#b0c6e5!important}
+
+/* Help circles replace the standalone filter's long explanations. */
+.swt-help-original[hidden]{display:none!important}
+.panel h2,.section-heading h2,.hero h1{display:inline-block;vertical-align:middle;margin-right:7px}
+.help-wrap{display:inline-flex;vertical-align:middle;position:relative;align-items:center}
+.info-button{width:18px;height:18px;padding:0;display:grid;place-items:center;border:1px solid #708da9!important;border-radius:50%;font:700 12px/1 Georgia,serif;color:#c8e2ff!important;background:#23364e!important;cursor:help}
+.info-button:hover,.help-wrap.is-open .info-button{background:#355785!important}
+.info-button:focus-visible{outline:2px solid #7db7fa;outline-offset:2px}
+.help-popover{display:none;position:absolute;top:calc(100% + 9px);left:0;width:min(320px,75vw);z-index:100;background:#111c2c;border:1px solid #6686ac;box-shadow:0 14px 25px rgba(0,0,0,.38);padding:12px;border-radius:10px;color:#f1f5ff;font:400 12px/1.55 system-ui,sans-serif;text-align:left;white-space:normal}
+.help-wrap:hover .help-popover,.help-wrap:focus-within .help-popover,.help-wrap.is-open .help-popover{display:block}
+.swt-site-settings .help-wrap{justify-self:start}

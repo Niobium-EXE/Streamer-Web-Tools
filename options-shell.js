@@ -55,6 +55,7 @@
       if (!event.target.closest?.('.help-wrap')) closeHelp();
       return;
     }
+    event.preventDefault();
     const wrap = trigger.closest('.help-wrap');
     closeHelp(wrap);
     const opened = wrap.classList.toggle('is-open');

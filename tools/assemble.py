@@ -85,10 +85,10 @@ def main():
     # dedicated replacement branch for regex matches with word affixes.
     patch("filter","core.js",lambda s:replace_once(s,
         "      output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));",
-        "      if (rule.match === 'regex' && globalThis.SWTRegexAffix) {\\n"
-        "        output = globalThis.SWTRegexAffix.replace(output, rule, settings, chooseReplacement);\\n"
-        "      } else {\\n"
-        "        output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));\\n"
+        "      if (rule.match === 'regex' && globalThis.SWTRegexAffix) {\n"
+        "        output = globalThis.SWTRegexAffix.replace(output, rule, settings, chooseReplacement);\n"
+        "      } else {\n"
+        "        output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));\n"
         "      }",
         "filter/core.js regex-affix replacement"))
     patch("filter","background.js",filter_background)

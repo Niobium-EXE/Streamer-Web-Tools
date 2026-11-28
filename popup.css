@@ -34,7 +34,7 @@ input:not([type="checkbox"]),select,textarea{border:1px solid var(--line2);backg
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #5c9df5;outline-offset:2px}
 textarea{resize:vertical;min-height:64px;max-height:160px}
 input[type="checkbox"]{accent-color:var(--accent)}
-#filterMode{margin-bottom:7px}
+ #siteMode{margin-bottom:7px}
 .hint{font-size:11px;line-height:1.5;color:var(--muted)}
 .hint-badge{display:grid;place-items:center;flex:none;height:15px;width:15px;border:1px solid #72819a;color:#bdc9db;border-radius:50%;font-size:10px;font-weight:700;cursor:help}
 .text-button{margin:10px 0 0;padding:7px 0 0;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:#a7c9fc;font-weight:650}
@@ -76,3 +76,8 @@ input[type="checkbox"]{accent-color:var(--accent)}
 .footer a:hover{text-decoration:underline}
 
 .spaced-label{margin:11px 0 6px}
+
+/* Keep controls with their labels after native checkboxes become switches. */
+.switch-row,.check-grid label,.rule-actions,.rule-select{align-items:center}
+.check-grid label{display:flex;gap:4px;line-height:1.4;min-height:25px}
+.rule-select{gap:4px}

@@ -105,7 +105,7 @@ def main():
     patch("filter","popup.html",lambda s:s.replace('<link rel="stylesheet" href="popup.css">','<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="../toggle-switches.css">'))
     patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css"><link rel="stylesheet" href="../toggle-switches.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))
     patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter-regex-affixes.js"></script><script src="../filter_mode.js"></script><script src="../filter-new-defaults.js"></script>',"filter/options.html"))
-    patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script><script src="../filter-new-defaults-ui.js"></script>',"filter/options.html"))
+    patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script>',"filter/options.html"))
     patch("rules","background.js",rules_background)
     patch("rules","popup.js",pop_rules)
     patch("mhtml","background.js",mhtml_background)

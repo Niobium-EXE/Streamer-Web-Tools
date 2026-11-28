@@ -85,7 +85,8 @@ def main():
     # Mark upgraded content contexts so popup recovery injects the latest filtering adapters.
     patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 2,","filter/content.js"))
     patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script>',"filter/popup.html"))
-    patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))
+    patch("filter","popup.html",lambda s:s.replace('<link rel="stylesheet" href="popup.css">','<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="../toggle-switches.css">'))
+    patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css"><link rel="stylesheet" href="../toggle-switches.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))
     patch("filter","options.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter_mode.js"></script>',"filter/options.html"))
     patch("filter","options.html",lambda s:replace_once(s,'<script src="options.js"></script>','<script src="options.js"></script><script src="../filter_mode_ui.js"></script><script src="../filter-help.js"></script>',"filter/options.html"))
     patch("rules","background.js",rules_background)

@@ -23,12 +23,13 @@
     showSection(name);
     history.replaceState(null, '', '#' + name);
     if (name === 'filter') requestAnimationFrame(resizeFrame);
-    document.querySelector('.content')?.scrollTo?.({top:0,behavior:'instant'});
+    window.scrollTo({top:0,behavior:'instant'});
   }
   document.querySelectorAll('.nav').forEach(button =>
     button.addEventListener('click', () => {
       history.replaceState(null, '', '#' + button.dataset.section);
       if (button.dataset.section === 'filter') requestAnimationFrame(resizeFrame);
+      window.scrollTo({top:0,behavior:'instant'});
     })
   );
   document.querySelectorAll('[data-go]').forEach(button =>
@@ -63,7 +64,10 @@
     event.stopPropagation();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeHelp();
+    if (event.key === 'Escape') {
+      closeHelp();
+      if (document.activeElement?.classList?.contains('info-button')) document.activeElement.blur();
+    }
   });
 
   async function refreshOverview() {

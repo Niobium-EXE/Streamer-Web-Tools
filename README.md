@@ -104,3 +104,11 @@ All ordinary checkboxes in the combined popup, Site Rule Runner editor, and Web 
 The Web Filter settings page now includes a **Defaults for new filters** panel near its bottom. Choose the match type (Exact, Partial, Whole containing word, or Regular expression) and toggle Repeat letters or Allow separators. Changes save automatically under `swtNewWordDefaults` in local extension storage and are used for **new words only**, whether added through the full editor, the compact dropdown, or the right-click **Add selection** action. Changing these preferences never changes existing saved words, replacements, or the website list.
 
 In the CSS and JavaScript rule lists, the **Select for export** switch now sits immediately to the **right** of each rule's **Export** button. The compact extension popup now has only Web Filter and Site Rules tabs. Import/export remains available in full settings. The current website's long hostname has been removed from the popup header; site-based controls still work internally.
+
+## Regex defaults and preserving word affixes (v1.4.3)
+
+**Regular expression** is now the default match type for **new** Web Filter entries. You can change the default in **Web Filter → Defaults for new filters**. An explicitly saved default match type is retained across upgrades; previous saved words and custom regexes are not rewritten.
+
+In **Regex** mode, when a pattern matches part of a larger word, the unmatched prefix and/or suffix is preserved and wrapped in backticks. For example, a regex word `ass` with replacement `butt` transforms `assing` into `butt\`ing\``, `unass` into `\`un\`butt`, and `unassing` into `\`un\`butt\`ing\``. If **Surround replacements with brackets** is enabled, `assing` becomes `[butt]\`ing\``. Case preservation, the allowlist, and existing replacement choices continue to work.
+
+Regex expressions containing syntax (such as `a.s` or `foo(bar)\\1`) keep their original meaning. Plain-word regex patterns also receive the existing Unicode lookalike matching (so a regex for `cock` catches `cocķ`). Regex without a match leaves the text untouched. Other match types (Exact, Partial, Whole containing word) behave as before.

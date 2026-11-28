@@ -180,7 +180,7 @@ async function reconnectActivePage() {
   try {
     await chrome.scripting.executeScript({
       target:{tabId:currentTab.id},
-      files:['filter/core.js','unicode_filter.js','filter_mode.js','filter/content.js']
+      files:['filter/core.js','unicode_filter.js','filter-regex-affixes.js','filter_mode.js','filter/content.js']
     });
   } catch (_) {
     // Protected pages and browser internal URLs are not injectable.

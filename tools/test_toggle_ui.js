@@ -8,7 +8,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const manifest = JSON.parse(read('manifest.json'));
-assert.match(manifest.version, /^\\d+\\.\\d+\\.\\d+$/);
+assert.match(manifest.version, /^[0-9]+[.][0-9]+[.][0-9]+$/);
 const styles = read('toggle-switches.css');
 assert.match(styles, /input\[type="checkbox"\]:not\(\.toggle input\)/);
 assert.match(styles, /:checked::before/);

@@ -25,6 +25,8 @@ jobs:
           test -f toggle-switches.css
           node tools/test_toggle_ui.js
           node tools/test_new_filter_defaults.js
+          node --check filter-regex-affixes.js
+          node tools/test_regex_affixes.js
           node --check unicode_filter.js
           node tools/test_unicode_filter.js
           node tools/test_filter_mode.js
@@ -56,6 +58,7 @@ jobs:
             filter-embedded.css
             toggle-switches.css
             unicode_filter.js
+            filter-regex-affixes.js
             filter_mode.js
             filter_mode_ui.js
             filter-help.js

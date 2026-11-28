@@ -166,3 +166,16 @@ dialog .hint{display:none}
 .export-pair { display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; }
 .export-pair .rule-select { width:43px; min-width:43px; margin:0; }
 .export-pair .rule-select input[type="checkbox"] { margin:0!important; }
+
+/* v1.4.4 - visible defaults panel above the Web Filter word editor. */
+.swt-defaults-card { margin:0 0 16px; border-color:#47658b; background:linear-gradient(120deg,#1c2d45,#182330); }
+.swt-defaults-card .card-heading {display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.swt-defaults-card .card-heading h2 {margin:0;font-size:17px}
+#swtDefaultsStatus {color:#a5bedc;font-size:11px;margin-left:auto}
+.swt-defaults-fields {display:grid;grid-template-columns:minmax(190px,1.6fr) minmax(145px,1fr) minmax(145px,1fr);align-items:end;gap:14px}
+.swt-defaults-fields>label{min-width:0;min-height:41px;display:flex;align-items:center;gap:8px;color:#dce7f7;font-size:12px;font-weight:600;margin:0}
+.swt-defaults-fields>label:first-child{display:grid;align-content:start;gap:6px}
+.swt-defaults-fields select{min-width:0;width:100%;background:#111a28;border:1px solid #52627e;border-radius:8px;color:#f1f5ff;min-height:40px;padding:7px}
+.swt-defaults-check input{flex-shrink:0}
+@media(max-width:850px){.swt-defaults-fields{grid-template-columns:1fr 1fr}.swt-defaults-fields>label:first-child{grid-column:1/-1}}
+@media(max-width:470px){.swt-defaults-fields{grid-template-columns:1fr}.swt-defaults-fields>label:first-child{grid-column:1}}

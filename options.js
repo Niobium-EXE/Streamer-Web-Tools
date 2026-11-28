@@ -3,6 +3,10 @@ let config = { cssRules: [], jsRules: [] };
 let cssQuery = "";
 let jsQuery = "";
 
+// Selection stays separate for CSS and JavaScript. Searching only changes which
+// cards are shown, never which rules are selected for export.
+const selectedRuleIds = { css: new Set(), js: new Set() };
+
 async function init() {
   config = await SiteRuleUtils.loadConfig();
   bind();
@@ -24,6 +28,18 @@ function bind() {
   $("optionsImport").addEventListener("click", () => $("optionsFile").click());
   $("optionsFile").addEventListener("change", importConfig);
   $("deleteAll").addEventListener("click", deleteAll);
+  for (const type of ["css", "js"]) {
+    $(type + "SelectVisible").addEventListener("click", () => {
+      for (const rule of visibleRules(type)) selectedRuleIds[type].add(rule.id);
+      type === "css" ? renderCss() : renderJs();
+    });
+    $(type + "ClearSelection").addEventListener("click", () => {
+      selectedRuleIds[type].clear();
+      type === "css" ? renderCss() : renderJs();
+    });
+    $(type + "ExportSelected").addEventListener("click", () => exportPicked(type));
+  }
+  $("exportMixedSelected").addEventListener("click", () => exportPicked("all"));
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area !== "local") return;
     if (changes.cssRules || changes.jsRules) {
@@ -43,18 +59,72 @@ function showSection(name) {
 function render() {
   $("cssCount").textContent = config.cssRules.length;
   $("jsCount").textContent = config.jsRules.length;
+  $("overviewCssCount").textContent = config.cssRules.length;
+  $("overviewJsCount").textContent = config.jsRules.length;
+
+  // Rules may have been deleted in another tab while selected here.
+  for (const type of ["css", "js"]) {
+    const ids = new Set((type === "css" ? config.cssRules : config.jsRules).map(r => r.id));
+    for (const id of selectedRuleIds[type]) if (!ids.has(id)) selectedRuleIds[type].delete(id);
+  }
   renderCss();
   renderJs();
 }
 
+function visibleRules(type) {
+  if (type === "css") {
+    return config.cssRules.filter(r => !cssQuery ||
+      `${r.title} ${r.pattern} ${r.selector}`.toLowerCase().includes(cssQuery));
+  }
+  return config.jsRules.filter(r => !jsQuery ||
+    `${r.title} ${r.pattern} ${r.code}`.toLowerCase().includes(jsQuery));
+}
+
+function updateSelectionControls(type) {
+  const list = type === "css" ? config.cssRules : config.jsRules;
+  const count = selectedRuleIds[type].size;
+  const visible = visibleRules(type).length;
+  $(type + "ExportSelected").textContent = `Export selected (${count})`;
+  $(type + "ExportSelected").disabled = count === 0;
+  $(type + "ClearSelection").disabled = count === 0;
+  $(type + "SelectVisible").disabled = visible === 0 ||
+    visibleRules(type).every(rule => selectedRuleIds[type].has(rule.id));
+  $(type + "Summary").textContent = `${visible} shown · ${list.length} total · ${count} selected`;
+
+  const totalSelected = selectedRuleIds.css.size + selectedRuleIds.js.size;
+  $("exportMixedSelected").textContent = `Export selected (${totalSelected})`;
+  $("exportMixedSelected").disabled = totalSelected === 0;
+}
+
 function renderCss() {
-  const rules = config.cssRules.filter(r => !cssQuery || `${r.title} ${r.pattern} ${r.selector}`.toLowerCase().includes(cssQuery));
-  renderEditorList($("allCssRules"), rules, "css");
+  renderEditorList($("allCssRules"), visibleRules("css"), "css");
+  updateSelectionControls("css");
 }
 
 function renderJs() {
-  const rules = config.jsRules.filter(r => !jsQuery || `${r.title} ${r.pattern} ${r.code}`.toLowerCase().includes(jsQuery));
-  renderEditorList($("allJsRules"), rules, "js");
+  renderEditorList($("allJsRules"), visibleRules("js"), "js");
+  updateSelectionControls("js");
+}
+
+function exportPicked(type, ids = null) {
+  const cssIds = type === "css" ? (ids || [...selectedRuleIds.css])
+    : type === "all" ? [...selectedRuleIds.css] : [];
+  const jsIds = type === "js" ? (ids || [...selectedRuleIds.js])
+    : type === "all" ? [...selectedRuleIds.js] : [];
+  const payload = SWTRuleExport.select(config, cssIds, jsIds);
+  try {
+    const count = SWTRuleExport.download(payload);
+    const noun = count === 1 ? "rule" : "rules";
+    const notice = document.getElementById("settingsNotice");
+    if (notice) {
+      notice.hidden = false;
+      notice.textContent = `Exported ${count} ${noun} as JSON.`;
+      clearTimeout(exportPicked.noticeTimeout);
+      exportPicked.noticeTimeout = setTimeout(() => { notice.hidden = true; }, 3500);
+    }
+  } catch (error) {
+    alert(error.message);
+  }
 }
 
 function renderEditorList(root, rules, type) {
@@ -69,7 +139,7 @@ function renderEditorList(root, rules, type) {
 
   for (const rule of rules) {
     const card = document.createElement("article");
-    card.className = `editor-card${rule.enabled ? "" : " off"}`;
+    card.className = `editor-card${rule.enabled ? "" : " off"}${selectedRuleIds[type].has(rule.id) ? " selected" : ""}`;
 
     const top = document.createElement("div");
     top.className = "editor-top";
@@ -89,6 +159,22 @@ function renderEditorList(root, rules, type) {
 
     const actions = document.createElement("div");
     actions.className = "card-actions";
+
+    const pick = document.createElement("label");
+    pick.className = "rule-select";
+    pick.title = "Select for export";
+    const pickCheckbox = document.createElement("input");
+    pickCheckbox.type = "checkbox";
+    pickCheckbox.checked = selectedRuleIds[type].has(rule.id);
+    pickCheckbox.setAttribute("aria-label", "Select " + (rule.title || rule.pattern) + " for export");
+    pickCheckbox.addEventListener("change", () => {
+      if (pickCheckbox.checked) selectedRuleIds[type].add(rule.id);
+      else selectedRuleIds[type].delete(rule.id);
+      card.classList.toggle("selected", pickCheckbox.checked);
+      updateSelectionControls(type);
+    });
+    pick.append(pickCheckbox);
+
     const toggle = document.createElement("label");
     toggle.className = "toggle";
     toggle.title = rule.enabled ? "Disable rule" : "Enable rule";
@@ -119,6 +205,13 @@ function renderEditorList(root, rules, type) {
       actions.append(run);
     }
 
+    const exportOne = document.createElement("button");
+    exportOne.className = "btn small";
+    exportOne.type = "button";
+    exportOne.textContent = "Export";
+    exportOne.title = "Download just this " + (type === "css" ? "CSS" : "JavaScript") + " rule as JSON";
+    exportOne.addEventListener("click", () => exportPicked(type, [rule.id]));
+
     const edit = document.createElement("button");
     edit.className = "btn small";
     edit.textContent = "Edit";
@@ -129,8 +222,8 @@ function renderEditorList(root, rules, type) {
     del.textContent = "Delete";
     del.addEventListener("click", () => deleteRule(type, rule.id));
 
-    actions.prepend(toggle);
-    actions.append(edit, del);
+    actions.prepend(pick, toggle);
+    actions.append(exportOne, edit, del);
     top.append(info, actions);
     card.append(top);
     root.append(card);
@@ -248,6 +341,7 @@ async function deleteRule(type, id) {
   if (!rule || !confirm(`Delete ${label || "this rule"}?`)) return;
   const i = list.findIndex(r => r.id === id);
   if (i >= 0) list.splice(i, 1);
+  selectedRuleIds[type].delete(id);
   config = await SiteRuleUtils.saveConfig(config);
 }
 
@@ -293,6 +387,8 @@ async function importConfig(event) {
 async function deleteAll() {
   if (!confirm("Delete every CSS and JavaScript rule? This cannot be undone unless you exported a backup.")) return;
   config = await SiteRuleUtils.saveConfig({ cssRules: [], jsRules: [] });
+  selectedRuleIds.css.clear();
+  selectedRuleIds.js.clear();
 }
 
 init();

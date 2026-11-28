@@ -92,3 +92,9 @@ Every CSS and JavaScript rule has its own **Export** button to download a JSON f
 Selected-rule files include original IDs, titles, matching websites, CSS selectors or JavaScript code, and enabled states. They are compatible with the existing merge importer: matching rules update, new rules are added, and unrelated rules remain intact. Selective exports never change saved rules.
 
 **Data continuity:** This release does not reset browser storage. The website blacklist/whitelist mode, Unicode matching, full backups, and existing rule editor behavior are preserved.
+
+## Scrollable filter rule list and switches (v1.4.1)
+
+The Web Filter **Words and phrases** table now scrolls within a roughly 430px-tall area; its headings remain visible while scrolling long lists. On narrow layouts where the editor shows rule cards, those cards scroll inside the same area instead of stretching the entire settings page.
+
+All ordinary checkboxes in the combined popup, Site Rule Runner editor, and Web Filter settings now appear as sliding **on/off switches**. Existing Site Rule Runner switches keep their original styling, avoiding duplicate sliders. Rule selection, repeat-letter, separator, enabled-state, and replacement-option controls retain their original behavior and saved values. This is a purely visual layout update: it doesn't reset or change any stored configurations.

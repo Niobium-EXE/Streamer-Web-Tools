@@ -179,3 +179,14 @@ dialog .hint{display:none}
 .swt-defaults-check input{flex-shrink:0}
 @media(max-width:850px){.swt-defaults-fields{grid-template-columns:1fr 1fr}.swt-defaults-fields>label:first-child{grid-column:1/-1}}
 @media(max-width:470px){.swt-defaults-fields{grid-template-columns:1fr}.swt-defaults-fields>label:first-child{grid-column:1}}
+
+/* Regex affix filtering is separate from defaults for newly-added words. */
+.swt-affix-card{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 0 16px;border-color:#3b587d;min-height:92px}
+.swt-affix-intro{flex:1 1 320px;min-width:0}
+.swt-affix-card .card-heading{margin:0 0 7px;display:flex;gap:9px;align-items:center}
+.swt-affix-card .card-heading h2{margin:0;font-size:16px}
+.swt-affix-card .short-copy{margin:0!important;font-size:12px}
+.swt-affix-card code{padding:1px 4px;background:#121e2d;border-radius:4px}
+.swt-affix-toggle{display:inline-flex;gap:8px;align-items:center;min-width:104px;cursor:pointer;font-size:12px;font-weight:700}
+.swt-affix-status{font-size:11px;color:#9dbbda;min-width:120px}
+@media(max-width:640px){.swt-affix-card{align-items:flex-start}.swt-affix-intro{flex-basis:100%}.swt-affix-status{margin-left:auto}}

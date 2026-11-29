@@ -120,4 +120,17 @@ assert.equal(JSON.stringify(current),before,'Existing settings were modified');
 assert.equal(current.regexAffixesEnabled,false);
 assert.equal(current.words[0].id,'stable');
 assert.equal(current.words[0].replacement,'butt');
+// Verify the browser UI and background actually expose and persist the toggle.
+const assembledCore = fs.readFileSync(path.join(root,'filter/core.js'),'utf8');
+const assembledBg = fs.readFileSync(path.join(root,'filter/background.js'),'utf8');
+const settingsHtml = fs.readFileSync(path.join(root,'options.html'),'utf8');
+const shell = fs.readFileSync(path.join(root,'options-shell.js'),'utf8');
+const assembledContent = fs.readFileSync(path.join(root,'filter/content.js'),'utf8');
+const popup = fs.readFileSync(path.join(root,'popup.js'),'utf8');
+assert.match(assembledCore,/settings\\.regexAffixesEnabled !== false/);
+assert.match(assembledBg,/regexAffixesEnabled/);
+assert.match(settingsHtml,/id="swtRegexAffixesEnabled"/);
+assert.match(shell,/kind:'patch',patch:\\{regexAffixesEnabled:/);
+assert.match(assembledContent,/swtModeVersion: 3/);
+assert.match(popup,/pong\\.swtModeVersion===3/);
 console.log('Regex affix toggle, conservative affixes, false positives, Unicode and stored rules passed.');

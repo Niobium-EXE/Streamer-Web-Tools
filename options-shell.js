@@ -3,6 +3,52 @@
   const frame = document.getElementById('filterSettingsFrame');
   const status = document.getElementById('backupStatus');
   const toast = document.getElementById('settingsNotice');
+  // Per-filter-setting switch (not the defaults for new words).
+  const affixToggle = document.getElementById('swtRegexAffixesEnabled');
+  const affixStatus = document.getElementById('swtRegexAffixStatus');
+  if (affixToggle && affixStatus) {
+    let lastSaved = true;
+
+    function showAffixState(enabled) {
+      lastSaved = enabled !== false;
+      affixToggle.checked = lastSaved;
+      affixToggle.disabled = false;
+      affixStatus.textContent = 'Saved automatically';
+    }
+
+    chrome.runtime.sendMessage({type:'lpf:get-settings'}).then(reply => {
+      if (!reply?.ok) throw Error(reply?.error || 'Unable to read filter settings');
+      showAffixState(reply.settings?.regexAffixesEnabled);
+    }).catch(error => {
+      affixStatus.textContent = 'Could not load: ' + error.message;
+    });
+
+    affixToggle.addEventListener('change', async () => {
+      const desired = affixToggle.checked;
+      affixToggle.disabled = true;
+      affixStatus.textContent = 'Saving…';
+      try {
+        const reply = await chrome.runtime.sendMessage({
+          type:'lpf:mutate-settings',
+          operation:{kind:'patch',patch:{regexAffixesEnabled: desired}}
+        });
+        if (!reply?.ok) throw Error(reply?.error || 'Could not update regex setting');
+        showAffixState(reply.settings?.regexAffixesEnabled);
+      } catch (error) {
+        affixToggle.checked = lastSaved;
+        affixStatus.textContent = 'Could not save: ' + error.message;
+      } finally {
+        affixToggle.disabled = false;
+      }
+    });
+
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes.settings && !affixToggle.disabled) {
+        showAffixState(changes.settings.newValue?.regexAffixesEnabled);
+      }
+    });
+  }
+
   function resizeFrame() {
     try {
       const doc = frame?.contentDocument;

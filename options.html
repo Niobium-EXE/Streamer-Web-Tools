@@ -27,7 +27,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-shortcut"><strong>Tip</strong> <span class="help-wrap"><button class="info-button" type="button" aria-label="How to move rules between browsers" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Use the Import &amp; Export section for complete backups, or select individual CSS/JS rules to export only what you need.</span></span></div>
         <a class="sidebar-terms" href="terms.html" target="_blank" rel="noopener noreferrer">Non-commercial terms</a>
-        <span class="sidebar-version">Version 1.4.4</span>
+        <span class="sidebar-version">Version 1.4.5</span>
       </div>
     </aside>
 
@@ -120,6 +120,17 @@
             <label class="swt-defaults-check"><input type="checkbox" id="swtDefaultRepeated" disabled> Repeated letters</label>
             <label class="swt-defaults-check"><input type="checkbox" id="swtDefaultSeparators" disabled> Separators</label>
           </div>
+        </div>
+        <div class="panel swt-affix-card">
+          <div class="swt-affix-intro">
+            <div class="card-heading">
+              <h2>Regex prefix / suffix handling</h2>
+              <span class="help-wrap"><button class="info-button" type="button" aria-label="About regex prefix and suffix handling" aria-expanded="false">i</button><span class="help-popover" role="tooltip">When enabled, regex replacements preserve common English prefixes and suffixes in backticks. For example, a regex for ass → butt changes assing to butt`ing`, but leaves class unchanged. Matches inside words with unrecognized affixes are skipped. When disabled, regex rules work normally without special affix formatting.</span></span>
+            </div>
+            <p class="short-copy">Preserve common affixes like <code>un-</code>, <code>-ing</code>, and <code>-ed</code>, without changing unrelated parts of words.</p>
+          </div>
+          <label class="swt-affix-toggle"><input type="checkbox" id="swtRegexAffixesEnabled" disabled> <span>Enabled</span></label>
+          <span class="swt-affix-status" id="swtRegexAffixStatus" role="status" aria-live="polite">Loading…</span>
         </div>
         <iframe id="filterSettingsFrame" class="filter-settings-frame" title="Web Filter settings" src="filter/options.html?swt_embed=1"></iframe>
       </section>

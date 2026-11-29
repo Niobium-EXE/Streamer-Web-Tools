@@ -39,7 +39,7 @@ def patch(folder,path,func):
 
 def filter_background(s):
     s=replace_once(s,"importScripts('core.js');","importScripts('filter/core.js', 'filter_mode.js', 'filter-new-defaults.js');","filter/background.js")
-    s=replace_once(s,"'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites'","'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites', 'siteListMode'","filter/background.js")
+    s=replace_once(s,"'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites'","'enabled', 'defaultReplacement', 'surroundBrackets', 'preserveCase', 'allowlist', 'disabledSites', 'siteListMode', 'regexAffixesEnabled'","filter/background.js")
     # Adding a word from the right-click menu honors the same saved new-word
     # defaults as the options page and compact dropdown.
     s=replace_once(s,"  const current = await readSettings();\n  await mutateSettings({\n    kind: 'addWord',", "  const current = await readSettings();\n  const defaults = await SWTWordDefaults.load();\n  await mutateSettings({\n    kind: 'addWord',", "filter/background.js context menu")
@@ -85,7 +85,7 @@ def main():
     # dedicated replacement branch for regex matches with word affixes.
     patch("filter","core.js",lambda s:replace_once(s,
         "      output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));",
-        "      if (rule.match === 'regex' && globalThis.SWTRegexAffix) {\n"
+        "      if (rule.match === 'regex' && settings.regexAffixesEnabled !== false && globalThis.SWTRegexAffix) {\n"
         "        output = globalThis.SWTRegexAffix.replace(output, rule, settings, chooseReplacement);\n"
         "      } else {\n"
         "        output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));\n"

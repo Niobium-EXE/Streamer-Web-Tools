@@ -11,7 +11,7 @@
  */
 (() => {
   'use strict';
-  if (globalThis.SWTRegexAffix) return;
+  if (globalThis.SWTRegexAffixV2) return;
 
   // Deliberately limited to common English morphological affixes.
   // Avoid arbitrary one-letter prefixes or unrestricted letter sequences.
@@ -94,8 +94,8 @@
     return replaced ? output + text.slice(cursor) : text;
   }
 
-  Object.defineProperty(globalThis, 'SWTRegexAffix', {
-    configurable: false,
+  Object.defineProperty(globalThis, 'SWTRegexAffixV2', {
+    configurable: true,
     value: Object.freeze({ replace })
   });
 })();

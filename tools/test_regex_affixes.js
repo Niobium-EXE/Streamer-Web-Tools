@@ -3,76 +3,121 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const root = path.resolve(__dirname,'..');
-const context = vm.createContext({console});
-for(const file of ['filter/core.js','unicode_filter.js','filter-regex-affixes.js','filter_mode.js']){
-  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
+const root = path.resolve(__dirname, '..');
+const context = vm.createContext({ console });
+for (const file of [
+  'filter/core.js',
+  'unicode_filter.js',
+  'filter-regex-affixes.js',
+  'filter_mode.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'), context, { filename:file });
 }
-const Core=context.LiveProfanityCore;
-assert.ok(context.SWTRegexAffix,'Regex affix runtime not loaded');
+const Core = context.LiveProfanityCore;
+assert.ok(context.SWTRegexAffix, 'Regex affix extension must be loaded');
+assert.equal(Core.defaultSettings().regexAffixesEnabled, true, 'Keep existing behavior on by default');
+assert.equal(Core.sanitizeSettings({}).regexAffixesEnabled, true);
+assert.equal(Core.sanitizeSettings({regexAffixesEnabled:false}).regexAffixesEnabled, false);
 
-function apply(input, options={}) {
-  const settings=Core.sanitizeSettings({
+function apply(input, overrides = {}) {
+  const settings = Core.sanitizeSettings({
     enabled:true,
     defaultReplacement:'censored',
     preserveCase:false,
     surroundBrackets:false,
     allowlist:[],
     words:[{
-      word:'ass',replacement:'butt',match:'regex',enabled:true,
-      repeated:false,separators:false
+      word:'ass', replacement:'butt', match:'regex', enabled:true,
+      repeated:false, separators:false
     }],
-    ...options
+    ...overrides
   });
-  const original=JSON.stringify(settings);
-  const result=Core.filterText(input,Core.compileRules(settings),settings);
-  assert.equal(JSON.stringify(settings),original,'Never modify saved rules');
-  return result;
+  const before = JSON.stringify(settings);
+  const output = Core.filterText(input, Core.compileRules(settings), settings);
+  assert.equal(JSON.stringify(settings), before, 'Matching must not modify stored rules');
+  return output;
 }
+
+// Complete tokens and common English inflections/prefixes.
 assert.equal(apply('ass'), 'butt');
 assert.equal(apply('assing'), 'butt\`ing\`');
+assert.equal(apply('assed'), 'butt\`ed\`');
+assert.equal(apply('asses'), 'butt\`es\`');
+assert.equal(apply('assess'), 'assess'); // "ess" is not a suffix
 assert.equal(apply('unass'), '\`un\`butt');
+assert.equal(apply('reassing'), '\`re\`butt\`ing\`');
 assert.equal(apply('unassing'), '\`un\`butt\`ing\`');
+assert.equal(apply('ASSING', {preserveCase:true}), 'BUTT\`ING\`');
+assert.equal(apply('UNASSING', {preserveCase:true}), '\`UN\`BUTT\`ING\`');
 assert.equal(apply('assing assed'), 'butt\`ing\` butt\`ed\`');
-assert.equal(apply('ass-ing'), 'butt-ing');
+assert.equal(apply('ass-ing'), 'butt-ing'); // Hyphen is a word break.
 assert.equal(apply('ass, or ass!'), 'butt, or butt!');
-assert.equal(apply('class'), '\`cl\`butt');
-assert.equal(apply('ass🟣ing'), 'butt🟣ing');
-assert.equal(apply('glass'), '\`gl\`butt');
+assert.equal(apply('ass🟣ing'), 'butt🟣ing'); // Emoji is a word break.
+assert.equal(apply('assing', {surroundBrackets:true}), '[butt]\`ing\`');
+assert.equal(apply('assing', {allowlist:['assing']}), 'assing');
+
+// Unrecognized fragments must not result in unwanted partial-word changes.
+for (const untouched of [
+  'class', 'glass', 'passing', 'pass', 'assistant', 'assistance',
+  'assassin', 'assess', 'cassandra', 'grass', 'massive',
+  'classing', 'xxassing', 'assxyz', 'xxass', 'assẞing', 'reclassing'
+]) {
+  assert.equal(apply(untouched), untouched, 'Unexpected partial regex replacement: ' + untouched);
+}
+assert.equal(apply('passing', {
+  words:[{word:'a.s',replacement:'butt',match:'regex'}]
+}), 'passing');
+assert.equal(apply('xxfoobarbarzz', {
+  words:[{word:'foo(bar)\\1',replacement:'ok',match:'regex'}]
+}), 'xxfoobarbarzz');
+assert.equal(apply('foobarbar', {
+  words:[{word:'foo(bar)\\1',replacement:'ok',match:'regex'}]
+}), 'ok'); // Custom regex groups/backreferences remain intact.
+assert.equal(apply('bad wording', {
+  words:[{word:'bad\\s+word',replacement:'nice',match:'regex'}]
+}), 'nice\`ing\`');
+assert.equal(apply('hello', {
+  words:[{word:'(?=hello)',replacement:'bad',match:'regex'}]
+}), 'hello'); // Ignore empty matches.
+
+// Unicode lookalikes still match plain regex word patterns.
 assert.equal(apply('cocķing', {
   words:[{word:'cock',replacement:'butt',match:'regex'}]
 }), 'butt\`ing\`');
 assert.equal(apply('coсķing', {
   words:[{word:'cock',replacement:'butt',match:'regex'}]
 }), 'butt\`ing\`');
-assert.equal(apply('assẞing', {
-  words:[{word:'ass',replacement:'butt',match:'regex'}]
-}), 'butt\`ẞing\`');
-assert.equal(apply('assing', {surroundBrackets:true}), '[butt]\`ing\`');
-assert.equal(apply('ASSING', {preserveCase:true}), 'BUTT\`ING\`');
-assert.equal(apply('assing', {allowlist:['assing']}),'assing');
-assert.equal(apply('unassing', {words:[{word:'ass',replacement:'butt',match:'exact'}]}),'unassing');
-assert.equal(apply('assing', {words:[{word:'ass',replacement:'butt',match:'partial'}]}),'butting');
 
-assert.equal(apply('passing', {
-  words:[{word:'a.s',replacement:'butt',match:'regex'}]
-}), '\`p\`butt\`ing\`');
+// Turning the switch off returns to normal regex replacement semantics.
+assert.equal(apply('assing', {regexAffixesEnabled:false}), 'butting');
+assert.equal(apply('class', {regexAffixesEnabled:false}), 'clbutt');
+assert.equal(apply('unassing', {regexAffixesEnabled:false}), 'unbutting');
 assert.equal(apply('xxfoobarbarzz', {
+  regexAffixesEnabled:false,
   words:[{word:'foo(bar)\\1',replacement:'ok',match:'regex'}]
-}), '\`xx\`ok\`zz\`');
-assert.equal(apply('bad wording', {
-  words:[{word:'bad\\s+word',replacement:'nice',match:'regex'}]
-}), 'nice\`ing\`');
-assert.equal(apply('hello', {
-  words:[{word:'(?=hello)',replacement:'bad',match:'regex'}]
-}), 'hello'); // zero-length matches ignored
+}), 'xxokzz');
+assert.equal(apply('assing', {regexAffixesEnabled:false,surroundBrackets:true}), '[butt]ing');
 
-const list=Core.sanitizeSettings({
+// Exact, Partial, Whole keep existing semantics regardless of this toggle.
+assert.equal(apply('unassing', {
+  words:[{word:'ass',replacement:'butt',match:'exact'}]
+}), 'unassing');
+assert.equal(apply('assing', {
+  words:[{word:'ass',replacement:'butt',match:'partial'}]
+}), 'butting');
+
+// Legacy settings remain intact through sanitization and compilation.
+const current = Core.sanitizeSettings({
   enabled:false,
+  regexAffixesEnabled:false,
+  siteListMode:'whitelist',
   words:[{id:'stable',word:'ass',replacement:'butt',match:'regex',enabled:true}],
   disabledSites:['example.com']
 });
-const saved=JSON.stringify(list);
-Core.compileRules(list);
-assert.equal(JSON.stringify(list),saved,'No saved-settings migration');
-console.log('Regex affix preservation, Unicode matching, raw regex syntax and original filter modes passed.');
+const before = JSON.stringify(current);
+Core.compileRules(current);
+assert.equal(JSON.stringify(current),before,'Existing settings were modified');
+assert.equal(current.regexAffixesEnabled,false);
+assert.equal(current.words[0].id,'stable');
+assert.equal(current.words[0].replacement,'butt');
+console.log('Regex affix toggle, conservative affixes, false positives, Unicode and stored rules passed.');

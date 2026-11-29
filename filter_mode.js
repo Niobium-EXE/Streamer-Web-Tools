@@ -13,11 +13,13 @@
 
   Core.defaultSettings = (...args) => ({
     ...originalDefaults(...args),
-    siteListMode: 'blacklist'
+    siteListMode: 'blacklist',
+    regexAffixesEnabled: true
   });
   Core.sanitizeSettings = raw => ({
     ...originalSanitize(raw),
-    siteListMode: raw?.siteListMode === 'whitelist' ? 'whitelist' : 'blacklist'
+    siteListMode: raw?.siteListMode === 'whitelist' ? 'whitelist' : 'blacklist',
+    regexAffixesEnabled: raw?.regexAffixesEnabled !== false
   });
 
   // The mistaken v1.3.0 word-filter filterMode is intentionally ignored.

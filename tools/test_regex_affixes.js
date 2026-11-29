@@ -14,7 +14,7 @@ for (const file of [
   vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'), context, { filename:file });
 }
 const Core = context.LiveProfanityCore;
-assert.ok(context.SWTRegexAffix, 'Regex affix extension must be loaded');
+assert.ok(context.SWTRegexAffixV2, 'Regex affix extension must be loaded');
 assert.equal(Core.defaultSettings().regexAffixesEnabled, true, 'Keep existing behavior on by default');
 assert.equal(Core.sanitizeSettings({}).regexAffixesEnabled, true);
 assert.equal(Core.sanitizeSettings({regexAffixesEnabled:false}).regexAffixesEnabled, false);

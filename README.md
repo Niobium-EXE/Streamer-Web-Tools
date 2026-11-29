@@ -116,3 +116,9 @@ Regex expressions containing syntax (such as `a.s` or `foo(bar)\\1`) keep their 
 ## New-filter defaults are now visible (v1.4.4)
 
 Open **Full settings → Web Filter**. The **Defaults for new filters** panel appears prominently **above the embedded word list**, immediately after the Web Filter heading. It lets you choose Regex (the initial default), Exact, Partial or Whole containing word and toggle repeated letters or separators. Saving is automatic and synchronized with the embedded word editor, the popup, and the right-click Add selection action. An existing saved default choice remains unchanged. The old panel inserted at the bottom of the embedded filter frame has been removed to avoid double scroll regions and invisible settings.
+
+## Common-prefix / suffix matching and toggle (v1.4.5)
+
+In **Full settings → Web Filter**, the new **Regex prefix / suffix handling** switch controls *all* regex word rules. It starts **On** to preserve earlier behavior and is saved in your existing filter settings as `regexAffixesEnabled`. Turn it **Off** to use normal regular-expression replacements without special affix handling or backticks. Existing saved filter words, the selected default match type, and other settings remain unchanged.
+
+With the switch **On**, the filter only accepts a regex match when the matched text is a whole word or the unmatched characters are **recognized English prefixes/suffixes**. Examples for regex `ass` → `butt`: `assing` → `butt\`ing\``, `unass` → `\`un\`butt`, and `assed` → `butt\`ed\``. Unrelated partial hits such as `class`, `glass`, and `passing` are left alone. Matching is conservative: it uses curated affix lists rather than guessing from arbitrary letters, so unusual or language-specific affixes might not match. The switch affects only **Regex** entries, not Exact/Partial/Whole entries. When disabled, those regex patterns use their usual partial-word behavior.

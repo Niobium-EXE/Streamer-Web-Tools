@@ -85,8 +85,8 @@ def main():
     # dedicated replacement branch for regex matches with word affixes.
     patch("filter","core.js",lambda s:replace_once(s,
         "      output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));",
-        "      if (rule.match === 'regex' && settings.regexAffixesEnabled !== false && globalThis.SWTRegexAffixV2) {\n"
-        "        output = globalThis.SWTRegexAffixV2.replace(output, rule, settings, chooseReplacement);\n"
+        "      if (rule.match === 'regex' && settings.regexAffixesEnabled !== false && globalThis.SWTRegexAffixV3) {\n"
+        "        output = globalThis.SWTRegexAffixV3.replace(output, rule, settings, chooseReplacement);\n"
         "      } else {\n"
         "        output = output.replace(rule.regex, (match) => chooseReplacement(rule, settings, match));\n"
         "      }",
@@ -100,7 +100,7 @@ def main():
     # saved defaults instead of hard-coding exact / false / false.
     patch("filter","options.js",lambda s:replace_once(s,"    els.newMatch.value = 'exact';\n    els.newRepeated.checked = false;\n    els.newSeparators.checked = false;", "    const defaults = await SWTWordDefaults.load();\n    SWTWordDefaults.useInForm(document, defaults);", "filter/options.js addWord"))
     # Mark upgraded content contexts so popup recovery injects the latest filtering adapters.
-    patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 3,","filter/content.js"))
+    patch("filter","content.js",lambda s:replace_once(s,"revision: settings.revision,","revision: settings.revision, swtModeVersion: 4,","filter/content.js"))
     patch("filter","popup.html",lambda s:replace_once(s,'<script src="core.js"></script>','<script src="core.js"></script><script src="../unicode_filter.js"></script><script src="../filter-regex-affixes.js"></script>',"filter/popup.html"))
     patch("filter","popup.html",lambda s:s.replace('<link rel="stylesheet" href="popup.css">','<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="../toggle-switches.css">'))
     patch("filter","options.html",lambda s:s.replace('<link rel="stylesheet" href="options.css">','<link rel="stylesheet" href="options.css"><link rel="stylesheet" href="../filter-embedded.css"><link rel="stylesheet" href="../toggle-switches.css">').replace('<script src="options.js"></script>','<script src="../rules/shared.js"></script><script src="../shared/backup.js"></script><script src="options.js"></script>'))

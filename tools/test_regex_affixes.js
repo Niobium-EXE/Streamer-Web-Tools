@@ -88,6 +88,76 @@ assert.equal(apply('coсķing', {
   words:[{word:'cock',replacement:'butt',match:'regex'}]
 }), 'butt\`ing\`');
 
+// Common spelling transformations when suffixes change the original root.
+const tick = String.fromCharCode(96);
+const morphology = [
+  ['make','making','build','ing'],
+  ['love','loving','like','ing'],
+  ['hope','hoping','wish','ing'],
+  ['happy','happier','glad','er'],
+  ['happy','happiness','glad','ness'],
+  ['happy','happily','glad','ly'],
+  ['carry','carried','move','ed'],
+  ['carry','carries','move','es'],
+  ['cry','cried','sob','ed'],
+  ['die','dying','end','ing'],
+  ['tie','tying','bind','ing'],
+  ['run','running','dash','ing'],
+  ['stop','stopped','halt','ed'],
+  ['plan','planning','arrange','ing']
+];
+for (const [word, inflected, replacement, suffix] of morphology) {
+  assert.equal(apply(inflected,{
+    words:[{word,replacement,match:'regex',enabled:true}]
+  }),replacement+tick+suffix+tick,'Stem change mismatch for '+word+' -> '+inflected);
+}
+
+assert.equal(apply('unhappiness',{
+  words:[{word:'happy',replacement:'glad',match:'regex'}]
+}),tick+'un'+tick+'glad'+tick+'ness'+tick);
+assert.equal(apply('remaking',{
+  words:[{word:'make',replacement:'build',match:'regex'}]
+}),tick+'re'+tick+'build'+tick+'ing'+tick);
+assert.equal(apply('irregular',{
+  words:[{word:'regular',replacement:'normal',match:'regex'}]
+}),tick+'ir'+tick+'normal');
+assert.equal(apply('MAKING',{
+  preserveCase:true,
+  words:[{word:'make',replacement:'build',match:'regex'}]
+}),'BUILD'+tick+'ING'+tick);
+assert.equal(apply('maķing',{
+  words:[{word:'make',replacement:'build',match:'regex'}]
+}),'build'+tick+'ing'+tick);
+assert.equal(apply('HAPPIER',{
+  preserveCase:true,
+  words:[{word:'HAPPY',replacement:'glad',match:'regex',caseSensitive:true}]
+}),'GLAD'+tick+'ER'+tick);
+
+// Not every similar-looking substring is an inflected form.
+for (const word of ['class','glass','passing','assassin','makeover','makeup','makingup','maling']) {
+  assert.equal(apply(word,{
+    words:[{word:'make',replacement:'build',match:'regex'}]
+  }),word,'Incorrect synthetic e-drop match: '+word);
+}
+assert.equal(apply('happilybad',{
+  words:[{word:'happy',replacement:'glad',match:'regex'}]
+}),'happilybad');
+assert.equal(apply('stopping',{
+  words:[{word:'stop',replacement:'halt',match:'regex',caseSensitive:true}]
+}),'halt'+tick+'ing'+tick);
+assert.equal(apply('making',{
+  words:[{word:'ma.ke',replacement:'build',match:'regex'}]
+}),'making'); // Custom regex syntax is not rewritten.
+
+// With the switch off, even inflected words use normal regex semantics.
+for (const [word, inflected, replacement] of morphology) {
+  const normal = inflected.replace(new RegExp(word,'gi'),replacement);
+  assert.equal(apply(inflected,{
+    regexAffixesEnabled:false,
+    words:[{word,replacement,match:'regex',enabled:true}]
+  }),normal,'Off-mode regression for '+word);
+}
+
 // Turning the switch off returns to normal regex replacement semantics.
 assert.equal(apply('assing', {regexAffixesEnabled:false}), 'butting');
 assert.equal(apply('class', {regexAffixesEnabled:false}), 'clbutt');

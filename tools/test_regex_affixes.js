@@ -14,7 +14,7 @@ for (const file of [
   vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'), context, { filename:file });
 }
 const Core = context.LiveProfanityCore;
-assert.ok(context.SWTRegexAffixV2, 'Regex affix extension must be loaded');
+assert.ok(context.SWTRegexAffixV3, 'Regex affix extension must be loaded');
 assert.equal(Core.defaultSettings().regexAffixesEnabled, true, 'Keep existing behavior on by default');
 assert.equal(Core.sanitizeSettings({}).regexAffixesEnabled, true);
 assert.equal(Core.sanitizeSettings({regexAffixesEnabled:false}).regexAffixesEnabled, false);
@@ -131,6 +131,6 @@ assert.match(assembledCore,/settings\.regexAffixesEnabled !== false/);
 assert.match(assembledBg,/regexAffixesEnabled/);
 assert.match(settingsHtml,/id="swtRegexAffixesEnabled"/);
 assert.match(shell,/kind:'patch',patch:\{regexAffixesEnabled:/);
-assert.match(assembledContent,/swtModeVersion: 3/);
-assert.match(popup,/pong\.swtModeVersion===3/);
+assert.match(assembledContent,/swtModeVersion: 4/);
+assert.match(popup,/pong\.swtModeVersion===4/);
 console.log('Regex affix toggle, conservative affixes, false positives, Unicode and stored rules passed.');

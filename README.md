@@ -122,3 +122,23 @@ Open **Full settings → Web Filter**. The **Defaults for new filters** panel ap
 In **Full settings → Web Filter**, the new **Regex prefix / suffix handling** switch controls *all* regex word rules. It starts **On** to preserve earlier behavior and is saved in your existing filter settings as `regexAffixesEnabled`. Turn it **Off** to use normal regular-expression replacements without special affix handling or backticks. Existing saved filter words, the selected default match type, and other settings remain unchanged.
 
 With the switch **On**, the filter only accepts a regex match when the matched text is a whole word or the unmatched characters are **recognized English prefixes/suffixes**. Examples for regex `ass` → `butt`: `assing` → `butt\`ing\``, `unass` → `\`un\`butt`, and `assed` → `butt\`ed\``. Unrelated partial hits such as `class`, `glass`, and `passing` are left alone. Matching is conservative: it uses curated affix lists rather than guessing from arbitrary letters, so unusual or language-specific affixes might not match. The switch affects only **Regex** entries, not Exact/Partial/Whole entries. When disabled, those regex patterns use their usual partial-word behavior.
+
+
+## Spelling-aware regex prefixes and suffixes (v1.4.6)
+
+When **Full settings → Web Filter → Regex prefix / suffix handling** is enabled, recognized English inflections are now found even when adding a suffix changes the original word's spelling. For example:
+
+| Regex word | Replacement | Text found | Result |
+|---|---|---|---|
+| make | build | making | build + backticked ing |
+| happy | glad | happier | glad + backticked er |
+| happy | glad | happiness | glad + backticked ness |
+| die | end | dying | end + backticked ing |
+| run | dash | running | dash + backticked ing |
+| stop | halt | stopped | halt + backticked ed |
+
+It recognizes silent **e** removal, consonant + **y → i**, **ie → y**, and doubling a final consonant in short single-vowel roots. Common prefixes such as un- and re- can combine with these endings, while case-preserving replacements and Unicode lookalikes continue to work.
+
+The matching stays **conservative**: a custom regex using regex syntax (rather than a plain word) is never rewritten, and arbitrary partial-word hits are not treated as spelling changes. This uses common English spelling patterns, not a dictionary, so irregular or uncommon forms may not match.
+
+The existing **Regex prefix / suffix handling** switch still controls all of this: when disabled, regex uses normal matching and does not add backtick affixes. Saved filters, site inclusion/exclusion preferences, default match type and existing replacements remain unchanged.

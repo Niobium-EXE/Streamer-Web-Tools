@@ -142,3 +142,9 @@ It recognizes silent **e** removal, consonant + **y → i**, **ie → y**, and d
 The matching stays **conservative**: a custom regex using regex syntax (rather than a plain word) is never rewritten, and arbitrary partial-word hits are not treated as spelling changes. This uses common English spelling patterns, not a dictionary, so irregular or uncommon forms may not match.
 
 The existing **Regex prefix / suffix handling** switch still controls all of this: when disabled, regex uses normal matching and does not add backtick affixes. Saved filters, site inclusion/exclusion preferences, default match type and existing replacements remain unchanged.
+
+## Apply the new-word defaults to all saved filters (v1.4.7)
+
+Under **Full settings → Web Filter → Defaults for new filters**, choose the match type, Repeated letters and Separators options. **Apply defaults to all saved filters** copies those three options to every saved Web Filter entry, including disabled entries. A confirmation displays the total saved filters, how many actually differ, and the options being applied. Cancel leaves all entries unchanged.
+
+This bulk action preserves each saved word, replacement, ID, enabled status, case sensitivity, and other extension preferences. It does not alter the saved site blacklist/whitelist, the regex prefix/suffix setting, or the default values themselves. There is no automatic undo: export your filter configuration first if you might need to restore the previous per-word options. The normal background batch mutation saves all changes together and refreshes the filter on open pages via the existing storage change mechanism.

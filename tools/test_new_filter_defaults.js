@@ -66,10 +66,11 @@ async function main() {
   const unchanged = JSON.stringify(existing);
   const plan = defaults.planForWords(existing, {match:'regex',repeated:true,separators:true});
   assert.equal(plan.total,3);
-  assert.equal(plan.changed,2);
-  assert.equal(plan.wordUpdates.length,2);
+  assert.equal(plan.changed,3);
+  assert.equal(plan.wordUpdates.length,3);
   assert.equal(plan.wordUpdates[0].id,'one');
   assert.equal(plan.wordUpdates[1].id,'two');
+  assert.equal(plan.wordUpdates[2].id,'three');
   assert.equal(JSON.stringify(plan.wordUpdates[0].patch),
     JSON.stringify({match:'regex',repeated:true,separators:true}));
   assert.equal(JSON.stringify(existing),unchanged,'Preview must not modify any filter.');

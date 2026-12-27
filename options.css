@@ -190,3 +190,19 @@ dialog .hint{display:none}
 .swt-affix-toggle{display:inline-flex;gap:8px;align-items:center;min-width:104px;cursor:pointer;font-size:12px;font-weight:700}
 .swt-affix-status{font-size:11px;color:#9dbbda;min-width:120px}
 @media(max-width:640px){.swt-affix-card{align-items:flex-start}.swt-affix-intro{flex-basis:100%}.swt-affix-status{margin-left:auto}}
+
+/* Explicit, confirm-before-writing bulk filter update. */
+.swt-defaults-bulk {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  border-top:1px solid #344a66;
+  margin-top:17px;
+  padding-top:15px;
+}
+.swt-defaults-bulk .btn { min-height:39px; white-space:normal; text-align:center; }
+#swtApplyDefaultsStatus { font-size:12px; line-height:1.5; color:#adc6e5; flex:1 1 210px; }
+@media(max-width:470px) {
+  .swt-defaults-bulk .btn { width:100%; }
+}

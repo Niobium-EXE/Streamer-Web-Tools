@@ -27,7 +27,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-shortcut"><strong>Tip</strong> <span class="help-wrap"><button class="info-button" type="button" aria-label="How to move rules between browsers" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Use the Import &amp; Export section for complete backups, or select individual CSS/JS rules to export only what you need.</span></span></div>
         <a class="sidebar-terms" href="terms.html" target="_blank" rel="noopener noreferrer">Non-commercial terms</a>
-        <span class="sidebar-version">Version 1.4.6</span>
+        <span class="sidebar-version">Version 1.4.7</span>
       </div>
     </aside>
 
@@ -105,7 +105,7 @@
         <div class="panel swt-defaults-card" id="swtWordDefaults">
           <div class="card-heading">
             <h2>Defaults for new filters</h2>
-            <span class="help-wrap"><button class="info-button" type="button" aria-label="About new filter defaults" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Choose the match method and matching options for new filter words. Regex is the default unless you select another match method. Existing saved words will not be changed.</span></span>
+            <span class="help-wrap"><button class="info-button" type="button" aria-label="About filter defaults" aria-expanded="false">i</button><span class="help-popover" role="tooltip">Choose the match method and matching options for new filter words. Changing these controls alone does not change existing filters. To update all saved filters, use Apply defaults to all saved filters and confirm the change.</span></span>
             <span id="swtDefaultsStatus" role="status" aria-live="polite">Loading settings…</span>
           </div>
           <div class="swt-defaults-fields">
@@ -119,6 +119,11 @@
             </label>
             <label class="swt-defaults-check"><input type="checkbox" id="swtDefaultRepeated" disabled> Repeated letters</label>
             <label class="swt-defaults-check"><input type="checkbox" id="swtDefaultSeparators" disabled> Separators</label>
+          </div>
+          <div class="swt-defaults-bulk">
+            <button id="swtApplyDefaultsToAll" type="button" class="btn" disabled>Apply defaults to all saved filters</button>
+            <span class="help-wrap"><button class="info-button" type="button" aria-label="About applying defaults to all filters" aria-expanded="false">i</button><span class="help-popover" role="tooltip">This changes the Match type, Repeated letters and Separators options for every saved Web Filter entry, including disabled ones. It keeps the words, replacements, IDs and enabled states. You'll see a confirmation before anything is changed.</span></span>
+            <span id="swtApplyDefaultsStatus" role="status" aria-live="polite"></span>
           </div>
         </div>
         <div class="panel swt-affix-card">

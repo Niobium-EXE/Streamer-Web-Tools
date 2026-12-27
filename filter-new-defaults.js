@@ -21,6 +21,26 @@
     await chrome.storage.local.set({[KEY]:next});
     return next;
   }
+  // Prepare a non-destructive bulk edit using the background service
+  // worker's existing batch operation. Only these three fields change.
+  function planForWords(settings, value) {
+    const selected = normalize(value);
+    const words = Array.isArray(settings?.words) ? settings.words : [];
+    const wordUpdates = words
+      .filter(rule => rule && typeof rule.id === 'string' &&
+        (rule.match !== selected.match ||
+         rule.repeated !== selected.repeated ||
+         rule.separators !== selected.separators))
+      .map(rule => ({
+        id: rule.id,
+        patch: {
+          match: selected.match,
+          repeated: selected.repeated,
+          separators: selected.separators
+        }
+      }));
+    return { total: words.length, changed: wordUpdates.length, wordUpdates };
+  }
   function useInForm(document, value) {
     const defaults = normalize(value);
     const match = document.getElementById('newMatch');
@@ -32,6 +52,6 @@
   }
   Object.defineProperty(globalThis,'SWTWordDefaults',{
     configurable:false,
-    value:Object.freeze({KEY,FALLBACK,normalize,load,save,useInForm})
+    value:Object.freeze({KEY,FALLBACK,normalize,load,save,useInForm,planForWords})
   });
 })();
